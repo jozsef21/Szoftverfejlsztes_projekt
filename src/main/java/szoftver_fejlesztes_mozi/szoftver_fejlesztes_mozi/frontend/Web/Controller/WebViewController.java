@@ -1,5 +1,7 @@
 package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Web.Controller;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,9 +33,17 @@ public class WebViewController {
     public String bufeOldal() {
         return "bufe";
     }
-
+/*
     @GetMapping("/login")
     public String loginOldal() {
         return "login";
+    }*/
+
+    @GetMapping("/logout")
+    public String logout(HttpServletRequest request, HttpSession session) {
+        session.invalidate();
+
+        String referer = request.getHeader("Referer");
+        return "redirect:" + (referer != null ? referer : "/");
     }
 }
