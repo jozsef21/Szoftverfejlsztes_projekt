@@ -17,13 +17,13 @@ public class WebViewController {
     @GetMapping("/musor")
     public String musorOldal() {
         return "musor";
-    }*/
+    }
 
     @PostMapping("/jegy")
     public String jegyOldal() {
         return "jegy";
     }
-
+*/
     @GetMapping("/termek")
     public String termekOldal() {
         return "termek";

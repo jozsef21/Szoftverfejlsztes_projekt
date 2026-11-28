@@ -9,31 +9,29 @@
         <div th:replace="~{/fragments :: common-header}"></div>
 
         <div class="ket_oszlop">
-            <div class="filmkep"></div>
+            <!-- Film poszter / kép megjelenítése -->
+            <div class="filmkep">
+                <img th:src="@{${film.plakat}}" alt="Film plakát" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
             <div>
-                <h3 class="cim">Cim</h3>
-                <h4>mufaj</h4>
-                <h4>rendezo</h4>
-                <h4>kiadas</h4>
+                <!-- Film adatok -->
+                <h3 class="cim" th:text="${film.cim}">Cim</h3>
+                <h4 th:text="${film.mufaj}">mufaj</h4>
+                <h4 th:text="${film.rendezo}">rendezo</h4>
+                <h4 th:text="${film.kiadas_ev}">kiadas</h4>
             </div>
         </div>
         <form class="jegy_form" method="post">
             <div class="center">
+                <span th:text="${vetites.terem_id.nev}"></span>
                 <div class="terem">
-                    <div class="sor">
-                        <div class="szek"> </div>
-                        <div class="szek"> </div>
-                        <div class="szek"> </div>
-                    </div>
-                    <div class="sor">
-                        <div class="szek"> </div>
-                        <div class="szek"> </div>
-                        <div class="szek"> </div>
-                    </div>
-                    <div class="sor">
-                        <div class="szek"> </div>
-                        <div class="szek"> </div>
-                        <div class="szek"> </div>
+                    <div class="sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
+                        <button type="button" class="szek"
+                                th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
+                                th:attr="data-sor=${vetites.terem_id.sorok_szama - sorNum + 1}, data-oszlop=${vetites.terem_id.oszlopk_szama - oszlopNum + 1}"
+                                onclick="szekKattintas(this)">
+                            <span th:text="${(vetites.terem_id.sorok_szama - sorNum + 1) + '.' + (vetites.terem_id.oszlopk_szama - oszlopNum + 1)}"></span>
+                        </button>
                     </div>
                     <div class="vaszon">Vászon</div>
                 </div>
