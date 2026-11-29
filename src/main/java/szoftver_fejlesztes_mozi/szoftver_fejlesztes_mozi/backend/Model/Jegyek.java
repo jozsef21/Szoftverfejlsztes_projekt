@@ -1,10 +1,16 @@
 package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Jegyek {
     @Id
     @GeneratedValue
@@ -20,5 +26,6 @@ public class Jegyek {
     private Kedvezmenyek kedvezmeny_nev;
     private Integer sorszam;
     private Integer oszlopszam;
-    private Integer végleges_ar;
+    private Integer vegleges_ar;
+
 }
