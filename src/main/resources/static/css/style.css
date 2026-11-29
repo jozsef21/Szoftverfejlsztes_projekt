@@ -54,6 +54,7 @@ body {
     justify-content: center;
     align-items: center;
     gap: 15px;
+    position: relative;
 }
 
 .menusor, form button[type="submit"], .kedvezmeny_button {
@@ -522,4 +523,10 @@ input {
     gap: 20px;
     justify-content: center;
     flex-wrap: wrap;
+}
+
+.login_user {
+    font-weight: bold;
+    position: absolute;
+    right: 20px;
 }

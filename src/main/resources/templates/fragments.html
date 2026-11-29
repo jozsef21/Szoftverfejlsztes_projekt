@@ -24,7 +24,7 @@
             <button onclick="handleBufe()">bufe menu</button>
             <button onclick="handleNyitva()">nyitva tartas</button>
 
-            <div th:if="${session.user != null}">Bejelentkezve: <span th:text="${session.user.getNev()}"></span></div>
+            <div class="login_user" th:if="${session.user != null}">Bejelentkezve: <span th:text="${session.user.getNev()}"></span></div>
         </nav>
 
         <!-- Közös funkcionalitás -->
