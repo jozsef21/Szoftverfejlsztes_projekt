@@ -44,7 +44,7 @@ body {
     cursor: pointer;
 }
 
-.title, .login_h2, .info .mufaj, .leiras, h4 {
+.title, .login_h2, .info .mufaj, .leiras, h4, .teremtext {
     color: mintcream;
 }
 

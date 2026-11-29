@@ -23,7 +23,7 @@
         </div>
         <form class="jegy_form" method="post">
             <div class="center">
-                <span th:text="${vetites.terem_id.nev}"></span>
+                <span class="teremtext" th:text="${vetites.terem_id.nev}"></span>
                 <div class="terem">
                     <div class="sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
                         <button type="button" class="szek"
