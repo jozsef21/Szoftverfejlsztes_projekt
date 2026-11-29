@@ -41,9 +41,20 @@ public class JegyController {
             return "redirect:/musor";
         }
 
+        List<Jegyek> foglaltJegyekLista = jegyekRepository.findByVetites(vetites);
+
+        List foglaltHelyek = new ArrayList<>();
+        for (Jegyek jegy : foglaltJegyekLista) {
+            foglaltHelyek.add(java.util.Map.of(
+                    "sor", jegy.getSorszam(),
+                    "oszlop", jegy.getOszlopszam()
+            ));
+        }
+
         Filmek film = vetites.getFilmek_id();
         model.addAttribute("film", film);
         model.addAttribute("vetites", vetites);
+        model.addAttribute("foglaltHelyek", foglaltHelyek);
 
         return "jegy";
     }
@@ -99,12 +110,12 @@ public class JegyController {
                 aktualisKedvezmeny = kedvNincs;
             }
             Jegyek jegy = Jegyek.builder()
-                    .vetites_id(vetites)
-                    .regisztralt_nev(felhasznalo)
-                    .kedvezmeny_nev(aktualisKedvezmeny)
+                    .vetites(vetites)
+                    .regisztraltNev(felhasznalo)
+                    .kedvezmenyNev(aktualisKedvezmeny)
                     .sorszam(hely.getSor())
                     .oszlopszam(hely.getOszlop())
-                    .vegleges_ar(ar)
+                    .veglegesAr(ar)
                     .build();
 
             letrehozottJegyek.add(jegy);

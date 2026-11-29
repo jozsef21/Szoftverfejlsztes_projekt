@@ -81,7 +81,9 @@
             </div>
         </form>
     </div>
-    <script>
+    <script th:inline="javascript">
+        const foglaltHelyek = /*[[${foglaltHelyek}]]*/ [];
+
         let kivalasztottHelyek = [];
 
         let kedvezmenyek = {
@@ -90,9 +92,30 @@
             gyerek: 0
         };
 
+        document.addEventListener("DOMContentLoaded", function() {
+            const szekElemek = document.querySelectorAll('.szek');
+            szekElemek.forEach(element => {
+                const sor = parseInt(element.getAttribute('data-sor'));
+                const oszlop = parseInt(element.getAttribute('data-oszlop'));
+
+                const isFoglalt = foglaltHelyek.some(h => h.sor === sor && h.oszlop === oszlop);
+
+                if (isFoglalt) {
+                    element.classList.add('foglalt');
+                    element.style.backgroundColor = '#de7257';
+                    element.style.cursor = 'not-allowed';
+                    element.removeAttribute('onclick');
+                }
+            });
+        });
+
         function szekKattintas(element) {
-            const sor = element.getAttribute('data-sor');
-            const oszlop = element.getAttribute('data-oszlop');
+            if (element.classList.contains('foglalt')) {
+                return;
+            }
+
+            const sor = parseInt(element.getAttribute('data-sor'));
+            const oszlop = parseInt(element.getAttribute('data-oszlop'));
             const hibaDiv = document.getElementById('hibaUzenetszek');
 
             const index = kivalasztottHelyek.findIndex(h => h.sor === sor && h.oszlop === oszlop);
@@ -103,19 +126,20 @@
                 element.style.backgroundColor = '';
 
                 ellenorizKedvezmenyLimit();
-                hibaDiv.textContent = '';
+                if(hibaDiv) hibaDiv.textContent = '';
             } else {
-                const osszesSzekDb = document.querySelectorAll('.szek').length;
-                const maxMegengedett = Math.ceil(osszesSzekDb * 0.10);
-
+                const osszesSzekDb = document.querySelectorAll('.szek:not(.foglalt)').length;
+                const maxMegengedett = Math.ceil(document.querySelectorAll('.szek').length * 0.10);
 
                 if (kivalasztottHelyek.length >= maxMegengedett) {
-                    hibaDiv.textContent = `Legfeljebb ${maxMegengedett} db jegyet választhatsz ki egyszerre!`;
-                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if(hibaDiv) {
+                        hibaDiv.textContent = `Legfeljebb ${maxMegengedett} db jegyet választhatsz ki egyszerre!`;
+                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                     return;
                 }
 
-                hibaDiv.textContent = '';
+                if(hibaDiv) hibaDiv.textContent = '';
                 kivalasztottHelyek.push({ sor: sor, oszlop: oszlop });
                 element.classList.add('selected');
                 element.style.backgroundColor = '#43e898';
@@ -131,15 +155,17 @@
 
             if (irany === 1) {
                 if (osszesKedvezmeny >= osszesJegy) {
-                    hibaDiv.textContent = "A kedvezmények összege nem haladhatja meg a kiválasztott jegyek darabszámát!";
-                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if(hibaDiv) {
+                        hibaDiv.textContent = "A kedvezmények összege nem haladhatja meg a kiválasztott jegyek darabszámát!";
+                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                     return;
                 }
                 kedvezmenyek[tipus]++;
             } else if (irany === -1) {
                 if (kedvezmenyek[tipus] > 0) {
                     kedvezmenyek[tipus]--;
-                    hibaDiv.textContent = "";
+                    if(hibaDiv) hibaDiv.textContent = "";
                 }
             }
 
@@ -161,85 +187,98 @@
 
         function frissitUI() {
             const jegyDbSpan = document.getElementById('jegyDarab');
-            jegyDbSpan.textContent = kivalasztottHelyek.length;
+            if(jegyDbSpan) jegyDbSpan.textContent = kivalasztottHelyek.length;
 
             const listaContainer = document.getElementById('kijeloltHelyekLista');
-            listaContainer.innerHTML = '';
-
-            kivalasztottHelyek.forEach(hely => {
-                const p = document.createElement('p');
-                p.textContent = `${hely.sor}. sor, ${hely.oszlop}. szék`;
-                listaContainer.appendChild(p);
-            });
-
-            document.getElementById('diakBox').textContent = kedvezmenyek.diak;
-            document.getElementById('nyugdijasBox').textContent = kedvezmenyek.nyugdijas;
-            document.getElementById('gyerekBox').textContent = kedvezmenyek.gyerek;
-        }
-        document.querySelector('.jegy_form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            console.log("Rákattintottak a helyfoglalásra!");
-            const hibaDiv = document.getElementById('hibaUzenetfog');
-
-            if (kivalasztottHelyek.length === 0) {
-                hibaDiv.textContent = "Kérlek válassz ki legalább egy helyet!";
-                hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return;
+            if(listaContainer) {
+                listaContainer.innerHTML = '';
+                kivalasztottHelyek.forEach(hely => {
+                    const p = document.createElement('p');
+                    p.textContent = `${hely.sor}. sor, ${hely.oszlop}. szék`;
+                    listaContainer.appendChild(p);
+                });
             }
 
-            const adat = {
-                vetitesId: /* [[${vetites.id}]] */ 1, // Thymeleaf-fel injektálva
-                helyek: kivalasztottHelyek,
-                diakDb: kedvezmenyek.diak,
-                nyugdijasDb: kedvezmenyek.nyugdijas,
-                gyerekDb: kedvezmenyek.gyerek
-            };
+            const diakBox = document.getElementById('diakBox');
+            const nyugdijasBox = document.getElementById('nyugdijasBox');
+            const gyerekBox = document.getElementById('gyerekBox');
 
-            try {
-                const response = await fetch('/api/foglalas', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(adat)
-                });
+            if(diakBox) diakBox.textContent = kedvezmenyek.diak;
+            if(nyugdijasBox) nyugdijasBox.textContent = kedvezmenyek.nyugdijas;
+            if(gyerekBox) gyerekBox.textContent = kedvezmenyek.gyerek;
+        }
 
-                if (response.status === 401) {
-                    // Nincs bejelentkezve
-                    hibaDiv.textContent = "Helyfoglaláshoz bejelentkezés szükséges!";
-                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const jegyForm = document.querySelector('.jegy_form');
+        if (jegyForm) {
+            jegyForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const hibaDiv = document.getElementById('hibaUzenetfog');
 
-                    // Várakozás (pl. 3 másodperc), hogy el lehessen olvasni, majd átirányítás
-                    setTimeout(() => {
-                        window.location.href = '/login';
-                    }, 3000);
+                if (kivalasztottHelyek.length === 0) {
+                    if(hibaDiv) {
+                        hibaDiv.textContent = "Kérlek válassz ki legalább egy helyet!";
+                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                     return;
                 }
+                const adat = {
+                    vetitesId: /*[[${vetites.id}]]*/ 1,
+                    helyek: kivalasztottHelyek,
+                    diakDb: kedvezmenyek.diak,
+                    nyugdijasDb: kedvezmenyek.nyugdijas,
+                    gyerekDb: kedvezmenyek.gyerek
+                };
 
-                if (response.ok) {
-                    const eredmeny = await response.json();
-                    hibaDiv.style.color = "#43e898";
-                    hibaDiv.textContent = eredmeny.message || "A helyfoglalás sikeresen megtörtént!";
-                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                try {
+                    const response = await fetch('/api/foglalas', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(adat)
+                    });
 
-                    // Opcionális: 2 másodperc múlva átirányítás a főoldalra vagy műsorra
-                    setTimeout(() => {
-                        window.location.href = '/musor';
-                    }, 2000);
-                } else {
-                    const hiba = await response.json();
-                    hibaDiv.style.color = "#de7257";
-                    hibaDiv.textContent = hiba.error || "Hiba történt a foglalás során.";
-                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (response.status === 401) {
+                        if(hibaDiv) {
+                            hibaDiv.style.color = "#de7257";
+                            hibaDiv.textContent = "Helyfoglaláshoz bejelentkezés szükséges!";
+                            hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        setTimeout(() => {
+                            window.location.href = '/login';
+                        }, 3000);
+                        return;
+                    }
+
+                    if (response.ok) {
+                        const eredmeny = await response.json();
+                        if(hibaDiv) {
+                            hibaDiv.style.color = "#43e898";
+                            hibaDiv.textContent = eredmeny.message || "A helyfoglalás sikeresen megtörtént!";
+                            hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        setTimeout(() => {
+                            window.location.href = '/musor';
+                        }, 2000);
+                    } else {
+                        const hiba = await response.json();
+                        if(hibaDiv) {
+                            hibaDiv.style.color = "#de7257";
+                            hibaDiv.textContent = hiba.error || "Hiba történt a foglalás során.";
+                            hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+
+                } catch (error) {
+                    console.error('Hiba:', error);
+                    if(hibaDiv) {
+                        hibaDiv.style.color = "#de7257";
+                        hibaDiv.textContent = "Kommunikációs hiba a szerverrel.";
+                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                 }
-
-            } catch (error) {
-                console.error('Hiba:', error);
-                hibaDiv.style.color = "#de7257";
-                hibaDiv.textContent = "Kommunikációs hiba a szerverrel.";
-                hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        });
+            });
+        }
     </script>
 </body>
 </html>

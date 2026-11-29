@@ -17,15 +17,17 @@ public class Jegyek {
     private Integer id;
     @ManyToOne
     @JoinColumn(name = "vetites_id")
-    private Vetitesek vetites_id;
+    private Vetitesek vetites;
+
     @ManyToOne
     @JoinColumn(name = "regisztralt_nev")
-    private Felhasznalok regisztralt_nev;
+    private Felhasznalok regisztraltNev;
+
     @ManyToOne
-    @JoinColumn(name = "nev")
-    private Kedvezmenyek kedvezmeny_nev;
+    @JoinColumn(name = "elnevezes")
+    private Kedvezmenyek kedvezmenyNev;
+
     private Integer sorszam;
     private Integer oszlopszam;
-    private Integer vegleges_ar;
-
+    private Integer veglegesAr;
 }
