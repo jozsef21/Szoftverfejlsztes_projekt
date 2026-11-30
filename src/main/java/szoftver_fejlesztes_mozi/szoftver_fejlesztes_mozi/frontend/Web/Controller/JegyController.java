@@ -5,10 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.*;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.JegyekRepository;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.KedvezmenyekRepository;
@@ -33,7 +30,7 @@ public class JegyController {
         this.jegyekRepository = jegyekRepository;
     }
 
-    @PostMapping("/jegy")
+    @GetMapping("/jegy")
     public String jegyVásárlásOldal(@RequestParam("vetitesId") Integer vetitesId, Model model) {
         Vetitesek vetites = vetitesekRepository.findById(vetitesId).orElse(null);
 

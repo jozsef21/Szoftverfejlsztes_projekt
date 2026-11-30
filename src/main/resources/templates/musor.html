@@ -21,7 +21,7 @@
                 <p class="mufaj" th:text="${entry.key.mufaj}">Műfaj</p>
                 <div class="vetido">
                     <th:block th:each="vetites : ${entry.value}">
-                        <form th:action="@{/jegy}" method="post">
+                        <form th:action="@{/jegy}" method="get">
                             <input type="hidden" name="vetitesId" th:value="${vetites.id}"/>
 
                             <button type="submit" th:text="${#temporals.format(vetites.kezdes_idopont, 'HH:mm')}">10:00</button>

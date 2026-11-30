@@ -8,7 +8,8 @@
         <!-- 50-50 Split Container -->
         <div class="felezo-container">
             <div class="bal-oldal">
-                <div class="nav-box" onclick="location.href='/login'">Bejelentkezés</div>
+                <div class="nav-box" th:if="${session.user != null}" onclick="handleLogout()">Kijelentkezés</div>
+                <div class="nav-box" th:unless="${session.user != null}" onclick="handleLogin()">Bejelentkezés</div>
                 <div class="nav-box" onclick="location.href='/termek'">Termek</div>
                 <div class="nav-box" onclick="location.href='/musor'">Filmek</div>
                 <div class="nav-box" onclick="location.href='/bufe'">Büfé Menu</div>
@@ -31,5 +32,13 @@
         </div>
 
     </div>
+    <script>
+        function handleLogin() {
+            location.href = "login";
+        }
+        function handleLogout() {
+            location.href = "logout";
+        }
+    </script>
 </body>
 </html>
