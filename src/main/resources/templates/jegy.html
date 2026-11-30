@@ -9,12 +9,10 @@
         <div th:replace="~{/fragments :: common-header}"></div>
         <div class="back_ticketpage" onclick="history.back()">Vissza</div>
         <div class="ket_oszlop">
-            <!-- Film poszter / kép megjelenítése -->
             <div class="filmkep">
                 <img th:src="@{${film.plakat}}" alt="Film plakát" style="width: 100%; height: 100%; object-fit: cover;" />
             </div>
             <div>
-                <!-- Film adatok -->
                 <h3 class="cim" th:text="${film.cim}">Cim</h3>
                 <h4 th:text="${film.mufaj}">mufaj</h4>
                 <h4 th:text="${film.rendezo}">rendezo</h4>
@@ -26,12 +24,16 @@
                 <span class="teremtext" th:text="${vetites.terem_id.nev}"></span>
                 <div class="terem">
                     <div class="sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
-                        <button type="button" class="szek"
-                                th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
-                                th:attr="data-sor=${vetites.terem_id.sorok_szama - sorNum + 1}, data-oszlop=${vetites.terem_id.oszlopk_szama - oszlopNum + 1}"
-                                onclick="szekKattintas(this)">
-                            <span th:text="${(vetites.terem_id.sorok_szama - sorNum + 1) + '.' + (vetites.terem_id.oszlopk_szama - oszlopNum + 1)}"></span>
-                        </button>
+                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}"></span>
+                        <div class="szek-kontener">
+                            <button type="button" class="szek"
+                                    th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
+                                    th:attr="data-sor=${vetites.terem_id.sorok_szama - sorNum + 1}, data-oszlop=${oszlopNum}"
+                                    onclick="szekKattintas(this)">
+                                <span th:text="${((vetites.terem_id.sorok_szama - sorNum) * vetites.terem_id.oszlopk_szama) + oszlopNum}"></span>
+                            </button>
+                        </div>
+                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}"></span>
                     </div>
                     <div class="vaszon">Vászon</div>
                 </div>
