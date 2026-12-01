@@ -20,9 +20,8 @@
         </header>
         <nav class="menusor">
             <button onclick="handleMusor()">Moziműsor</button>
-            <button onclick="handleTermeink()">termeink</button>
-            <button onclick="handleBufe()">bufe menu</button>
-            <button onclick="handleNyitva()">nyitva tartas</button>
+            <button onclick="handleTermeink()">Termeink</button>
+            <button onclick="handleBufe()">Büfé Menü</button>
 
             <div class="login_user" th:if="${session.user != null}">Bejelentkezve: <span th:text="${session.user.getNev()}"></span></div>
         </nav>
@@ -40,9 +39,6 @@
             }
             function handleBufe() {
                 window.location.href = "bufe";
-            }
-            function handleNyitva() {
-                alert("Vasárnaptól Csütörtökig: 10:00 - 20:00 \nPénteken és Szombaton 10:00-22:00");
             }
             function handleLogin() {
                 window.location.href = "login";
