@@ -442,15 +442,6 @@ input {
     cursor: pointer;
 }
 
-#selected {
-    background-color: #43e898;
-}
-
-#taken {
-    background-color: #de7257;
-}
-
-
 .sor {
     display: flex;
     align-items: center;
@@ -560,24 +551,37 @@ input {
 .oszlop-fejlec-sor .szek-kontener {
     width: 100%;
     justify-content: space-between;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 45px;
+    gap: 20px;
 }
 
 .oszlop-szam {
     flex: 1;
     text-align: center;
     font-weight: bold;
-    color: #fff;
+    color: mintcream;
 }
 
 .sor-szam {
     width: 25px;
     text-align: center;
     font-weight: bold;
-    color: #fff;
+    color: mintcream;
+    margin-right: 20px;
 }
 
 .sor-szam-ures {
     width: 25px;
+}
+
+#selected {
+    background-color: #43e898;
+}
+
+#taken {
+    background-color: #de7257;
 }
 
 #hibaUzenetfog, #hibaUzenetked, #hibaUzenetszek
