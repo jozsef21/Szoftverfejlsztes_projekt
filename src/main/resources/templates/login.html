@@ -12,7 +12,7 @@
     <div class="login_container">
         <h2 class="login_h2">Bejelentkezés</h2>
         <div class="login_box">
-            <div th:if="${error}" style="color: red; margin-bottom: 15px; text-align: center; font-weight: bold;" th:text="${error}"></div>
+            <div id="login_err" th:if="${error}" th:text="${error}"></div>
             <form action="/login" method="POST">
                 <div class="form-group">
                     <label for="username">Felhasználónév:</label>

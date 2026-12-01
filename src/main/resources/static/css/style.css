@@ -538,3 +538,77 @@ input {
     margin-top: 20px;
     margin-left: 20px;
 }
+.szek-sor {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.oszlop-fejlec-sor {
+    margin-bottom: 5px;
+}
+
+.szek-kontener {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+}
+
+.oszlop-fejlec-sor .szek-kontener {
+    width: 100%;
+    justify-content: space-between;
+}
+
+.oszlop-szam {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #fff;
+}
+
+.sor-szam {
+    width: 25px;
+    text-align: center;
+    font-weight: bold;
+    color: #fff;
+}
+
+.sor-szam-ures {
+    width: 25px;
+}
+
+#hibaUzenetfog, #hibaUzenetked, #hibaUzenetszek
+{
+    color: #de7257;
+    font-weight: bold;
+    margin-bottom: 10px;
+    min-height: 24px;"
+}
+
+#kedvezmenyInfoUzenet
+{
+    color: #43e898;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    min-height: 24px;
+}
+
+#login_err
+{
+    color: red;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+#kinálat
+{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}

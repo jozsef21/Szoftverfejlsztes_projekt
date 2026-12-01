@@ -7,7 +7,7 @@
     <div class="fo">
         <!-- header rész injektálása -->
         <div th:replace="~{/fragments :: common-header}"></div>
-        <div class="back_ticketpage" onclick="history.back()">Vissza</div>
+        <div class="back_ticketpage" onclick="handleMusor()">Vissza</div>
         <div class="ket_oszlop">
             <div class="filmkep">
                 <img th:src="@{${film.plakat}}" alt="Film plakát" style="width: 100%; height: 100%; object-fit: cover;" />
@@ -23,18 +23,25 @@
             <div class="center">
                 <span class="teremtext" th:text="${vetites.terem_id.nev}"></span>
                 <div class="terem">
-                    <div class="sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
+                    <div class="sor oszlop-fejlec-sor">
+                        <span class="sor-szam-ures"></span>
+                        <div class="szek-kontener">
+                            <span class="oszlop-szam" th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}" th:text="${oszlopNum}"></span>
+                        </div>
+                        <span class="sor-szam-ures"></span>
+                    </div>
+                    <div class="szek-sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
                         <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}"></span>
                         <div class="szek-kontener">
-                            <button type="button" class="szek"
-                                    th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
-                                    th:attr="data-sor=${vetites.terem_id.sorok_szama - sorNum + 1}, data-oszlop=${oszlopNum}"
-                                    onclick="szekKattintas(this)">
-                                <span th:text="${((vetites.terem_id.sorok_szama - sorNum) * vetites.terem_id.oszlopk_szama) + oszlopNum}"></span>
-                            </button>
+                            <div class="szek"
+                                 th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
+                                 th:attr="data-sor=${vetites.terem_id.sorok_szama - sorNum + 1}, data-oszlop=${oszlopNum}"
+                                 onclick="szekKattintas(this)">
+                            </div>
                         </div>
                         <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}"></span>
                     </div>
+
                     <div class="vaszon">Vászon</div>
                 </div>
                 <div class="sor">
@@ -45,13 +52,13 @@
                     <div class="szek_magyarazat" id="selected"></div>
                     <p> - ön által választott hely</p>
                 </div>
-                <div id="hibaUzenetszek" style="color: #de7257; font-weight: bold; margin-bottom: 10px; min-height: 24px;"></div>
+                <div id="hibaUzenetszek"></div>
                 <label class="big_label">jegyek darabszáma: <span id="jegyDarab">0</span></label>
 
                 <label class="big_label">kijelölt helyek:</label>
                 <div class="kijelolt_helyek" id="kijeloltHelyekLista"></div>
 
-                <div id="hibaUzenetked" style="color: #de7257; font-weight: bold; margin-bottom: 10px; min-height: 24px;"></div>
+                <div id="hibaUzenetked"></div>
                 <label class="big_label">kedvezmény:</label>
                 <div class="kedvezmeny_lista">
                     <div class="kedvezmeny_sor">
@@ -75,9 +82,12 @@
                         <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('gyerek', -1)">-</button>
                     </div>
                 </div>
-                <div id="hibaUzenetfog" style="color: #de7257; font-weight: bold; margin-bottom: 10px; min-height: 24px;"></div>
+                <div id="kedvezmenyInfoUzenet"></div>
+                <div id="hibaUzenetfog"></div>
+                <div class="fizetendo_kontener" style="margin: 15px 0; font-size: 20px; font-weight: bold; color: #43e898;">
+                    Fizetendő összesen: <span id="fizetendoOsszeg">0</span> Ft
+                </div>
                 <form class="jegy_form">
-
                     <button type="submit" th:href="@{/jegy(vetitesId=${vetites.id})}" class="button_right">Helyfoglalás</button>
                 </form>
             </div>
@@ -85,6 +95,14 @@
     </div>
     <script th:inline="javascript">
         const foglaltHelyek = /*[[${foglaltHelyek}]]*/ [];
+
+        const alapAr = /*[[${vetites.alapar}]]*/ 2000;
+
+        const kedvezmenySzazalekok = {
+            diak: /*[[${diakKedvezmenySzazalek}]]*/ 20,
+            nyugdijas: /*[[${nyugdijasKedvezmenySzazalek}]]*/ 30,
+            gyerek: /*[[${gyerekKedvezmenySzazalek}]]*/ 50
+        };
 
         let kivalasztottHelyek = [];
 
@@ -208,6 +226,33 @@
             if(diakBox) diakBox.textContent = kedvezmenyek.diak;
             if(nyugdijasBox) nyugdijasBox.textContent = kedvezmenyek.nyugdijas;
             if(gyerekBox) gyerekBox.textContent = kedvezmenyek.gyerek;
+
+            const infoDiv = document.getElementById('kedvezmenyInfoUzenet');
+            const osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
+
+            const diakAr = alapAr * (1 - kedvezmenySzazalekok.diak / 100);
+            const nyugdijasAr = alapAr * (1 - kedvezmenySzazalekok.nyugdijas / 100);
+            const gyerekAr = alapAr * (1 - kedvezmenySzazalekok.gyerek / 100);
+
+            const normalJegyekSzama = kivalasztottHelyek.length - osszesKedvezmeny;
+
+            let teljesAr = (normalJegyekSzama * alapAr) +
+                (kedvezmenyek.diak * diakAr) +
+                (kedvezmenyek.nyugdijas * nyugdijasAr) +
+                (kedvezmenyek.gyerek * gyerekAr);
+
+            const fizetendoSpan = document.getElementById('fizetendoOsszeg');
+            if(fizetendoSpan) {
+                fizetendoSpan.textContent = Math.round(teljesAr);
+            }
+
+            if (infoDiv) {
+                if (osszesKedvezmeny > 0) {
+                    infoDiv.textContent = "Fontos: A kedvezményre jogosító okmányokat (pl. diákigazolvány, igazolvány) hozza magával!";
+                } else {
+                    infoDiv.textContent = "";
+                }
+            }
         }
 
         const jegyForm = document.querySelector('.jegy_form');
@@ -280,6 +325,9 @@
                     }
                 }
             });
+        }
+        function handleMusor() {
+            window.location.href = "musor";
         }
     </script>
 </body>

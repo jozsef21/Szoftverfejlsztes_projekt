@@ -13,7 +13,7 @@
         <div class="reklam"> <span>Hirdetés - Akciós Menü a Büfében!</span> </div>
         <div th:each="entry : ${musorLista}" class="filmblokk">
             <div class="filmkep">
-                <img th:if="${entry.key.plakat != null}" th:src="@{${entry.key.plakat}}" alt="Plakát" style="width: 100%; height: 100%; object-fit: cover;" />
+                <img th:if="${entry.key.plakat != null}" th:src="@{${entry.key.plakat}}" alt="Plakát"/>
                 <span th:if="${entry.key.plakat == null}">Film</span>
             </div>
             <div class="info">

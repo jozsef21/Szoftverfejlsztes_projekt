@@ -47,11 +47,23 @@ public class JegyController {
                     "oszlop", jegy.getOszlopszam()
             ));
         }
+        // --- ITT A JAVÍTÁS: Kedvezmények lekérése az adatbázisból ---
+        Kedvezmenyek kedvDiak = kedvezmenyekRepository.findById("Diák").orElse(null);
+        Kedvezmenyek kedvNyugdijas = kedvezmenyekRepository.findById("Nyugdíjas").orElse(null);
+        Kedvezmenyek kedvGyerek = kedvezmenyekRepository.findById("Gyerek").orElse(null);
+
+        int diakSzazalek = (kedvDiak != null && kedvDiak.getSzazalek() != null) ? kedvDiak.getSzazalek() : 0;
+        int nyugdijasSzazalek = (kedvNyugdijas != null && kedvNyugdijas.getSzazalek() != null) ? kedvNyugdijas.getSzazalek() : 0;
+        int gyerekSzazalek = (kedvGyerek != null && kedvGyerek.getSzazalek() != null) ? kedvGyerek.getSzazalek() : 0;
+        // -------------------------------------------------------------
 
         Filmek film = vetites.getFilmek_id();
         model.addAttribute("film", film);
         model.addAttribute("vetites", vetites);
         model.addAttribute("foglaltHelyek", foglaltHelyek);
+        model.addAttribute("diakKedvezmenySzazalek",diakSzazalek);
+        model.addAttribute("nyugdijasKedvezmenySzazalek", nyugdijasSzazalek);
+        model.addAttribute("gyerekKedvezmenySzazalek", gyerekSzazalek);
 
         return "jegy";
     }
