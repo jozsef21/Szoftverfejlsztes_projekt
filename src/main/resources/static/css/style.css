@@ -232,8 +232,8 @@ h3 {
     color: #adb3c9;
 }
 
-.login_button, .nav-box, .prev_button, .jobb-oldal, .login_box,
-.menusor button, .szek, .szek_magyarazat, .back_ticketpage {
+.login_button, .nav-box, .prev_button, .login_box, .menusor button,
+.szek, .szek_magyarazat, .back_ticketpage, .jobb-bal, .jobb-jobb {
     background-color: #adb3c9;
     border-radius: 5px;
 }
@@ -271,7 +271,6 @@ h3 {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 15px;
     justify-content: center;
 }
 
@@ -285,11 +284,13 @@ h3 {
 }
 
 .jobb-oldal {
-    border: 1px solid black;
-    padding: 20px;
     box-sizing: border-box;
-    align-items: center;
-    text-align: center;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background-color: transparent;
+    gap: 15px;
+    padding: 5px;
 }
 
 .jobb-oldal h2 {
@@ -300,6 +301,26 @@ h3 {
 .bal-oldal {
     align-items: flex-start;
     flex: 0 0 550px;
+    gap: 15px;
+}
+
+.jobb-bal, .jobb-jobb {
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.jobb-bal {
+    flex: 2;
+}
+
+.jobb-jobb {
+    flex: 1;
 }
 
 /*login style*/
