@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<!-- a head rész injektálása -->
+<head th:replace="~{fragments :: common-head('Absolute Cinema')}"></head>
+
+<body class="centered_body">
+<div class="prev_button" onclick="window.location.href='/login'">Vissza a belépéshez</div>
+<div class="login_container">
+    <h2 class="login_h2">Regisztráció</h2>
+    <div class="login_box">
+        <div id="login_err" th:if="${error}" th:text="${error}"></div>
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="username">Felhasználónév:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Teljes név:</label>
+                <input type="email" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Jelszó:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button class="login_submit" type="submit">Regisztráció</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

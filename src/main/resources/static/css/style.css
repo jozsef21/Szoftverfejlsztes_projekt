@@ -38,6 +38,10 @@ button[type="submit"].login_submit {
     color: mintcream;
 }
 
+.reklam, .teremkep, .kis_menukep, .filmkep, input{
+    background-color: mintcream;
+}
+
 .menusor, form button[type="submit"], .kedvezmeny_button {
     background-color: #5BC0BE;
 }
@@ -54,6 +58,10 @@ button[type="submit"].login_submit {
 .szek, .szek_magyarazat, .back_ticketpage, .jobb-bal, .jobb-jobb {
     background-color: #adb3c9;
     border-radius: 5px;
+}
+
+.menusor button, .login_container p {
+    color: #0B132B;
 }
 
 .logo {
@@ -83,7 +91,6 @@ button[type="submit"].login_submit {
 .menusor button {
     padding: 4px 12px;
     cursor: pointer;
-    color: #0B132B;
 }
 
 .start_tartalom, .tartalom {
@@ -106,7 +113,6 @@ button[type="submit"].login_submit {
     width: 800px;
     max-width: 100%;
     height: 50px;
-    background-color: mintcream;
     border: 1px solid black;
     border-radius: 3px;
     display: flex;
@@ -171,7 +177,6 @@ button[type="submit"].login_submit {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: mintcream;
 }
 .teremkep img
 {
@@ -183,7 +188,6 @@ button[type="submit"].login_submit {
 .filmkep {
     width: 160px;
     height: 230px;
-    background-color: mintcream;
     border: 1px solid black;
     flex-shrink: 0;
     display: flex;
@@ -408,8 +412,11 @@ form button[type="submit"] {
     left: 15px;
 }
 
-input {
-    background-color: mintcream;
+.login_container p {
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    margin: 5px;
 }
 
 /*jegyvasarlas stilus*/
