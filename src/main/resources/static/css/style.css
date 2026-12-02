@@ -1,5 +1,18 @@
+:root {
+    --color-main-deep: #0B132B;
+    --color-main-light: #3A506B;
+    --color-filler-light: #adb3c9;
+    --color-filler-deep: #06428a;
+    --color-filler-bright: #5BC0BE;
+    --color-general: mintcream;
+
+    --color-ok: #43e898;
+    --color-error-light: #de7257;
+    --color-error-deep: #ce2029;
+}
+
 body {
-    background-color: #0B132B;
+    background-color: var(--color-main-deep);
     margin: 0;
     min-height: 100vh;
     display: flex;
@@ -21,47 +34,11 @@ body {
 }
 
 .header {
-    background-color: #3A506B;
+    background-color: var(--color-main-light);
     height: 110px;
     display: flex;
     align-items: center;
     padding: 0 20px 0 10px;
-}
-
-button[type="submit"].login_submit {
-    border: 1px solid #3A506B;
-}
-
-.title, .login_h2, .info .mufaj, .leiras, h4, .teremtext,
-.sor p, .terem p , .kijelolt_helyek p, .vaszon, .kedvezmeny, .kedvezmeny_box,
-.oszlop-szam, .sor-szam, .nap-gomb:hover, button[type="submit"]:hover, .menusor button:hover {
-    color: mintcream;
-}
-
-.reklam, .teremkep, .kis_menukep, .filmkep, input{
-    background-color: mintcream;
-}
-
-.menusor, form button[type="submit"], .kedvezmeny_button {
-    background-color: #5BC0BE;
-}
-
-.nap-gomb.aktiv {
-    color: #5BC0BE;
-}
-
-.info h2, h3, .big_label, .nap-gomb {
-    color: #adb3c9;
-}
-
-.login_button, .nav-box, .prev_button, .login_box, .menusor button,
-.szek, .szek_magyarazat, .back_ticketpage, .jobb-bal, .jobb-jobb {
-    background-color: #adb3c9;
-    border-radius: 5px;
-}
-
-.menusor button, .login_container p {
-    color: #0B132B;
 }
 
 .logo {
@@ -72,6 +49,7 @@ button[type="submit"].login_submit {
 }
 
 .title {
+    color: var(--color-general);
     font-style: italic;
     font-size: 28px;
     font-weight: normal;
@@ -80,6 +58,7 @@ button[type="submit"].login_submit {
 }
 
 .menusor {
+    background-color: var(--color-filler-bright);
     height: 50px;
     display: flex;
     justify-content: center;
@@ -89,6 +68,9 @@ button[type="submit"].login_submit {
 }
 
 .menusor button {
+    color: var(--color-main-deep);
+    background-color: var(--color-filler-light);
+    border-radius: 5px;
     padding: 4px 12px;
     cursor: pointer;
 }
@@ -110,10 +92,10 @@ button[type="submit"].login_submit {
 }
 
 .reklam {
+    background-color: var(--color-general);
     width: 800px;
     max-width: 100%;
     height: 50px;
-    border: 1px solid black;
     border-radius: 3px;
     display: flex;
     justify-content: center;
@@ -122,7 +104,7 @@ button[type="submit"].login_submit {
 }
 
 .teremblokk, .menublokk, .kis_menublokk, .filmblokk, .terem, .kedvezmeny, .kedvezmeny_box {
-    background-color: #06428a;
+    background-color: var(--color-filler-deep);
     box-sizing: border-box;
     display: flex;
     border-radius: 5px;
@@ -174,6 +156,7 @@ button[type="submit"].login_submit {
 }
 
 .teremkep, .kis_menukep {
+    background-color: var(--color-general);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -186,9 +169,10 @@ button[type="submit"].login_submit {
 }
 
 .filmkep {
+    background-color: var(--color-general);
     width: 160px;
     height: 230px;
-    border: 1px solid black;
+    border: 1px solid var(--color-main-deep);
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -222,12 +206,14 @@ button[type="submit"].login_submit {
 }
 
 .info h2 {
+    color: var(--color-filler-light);
     font-size: 32px;
     font-weight: bold;
     margin: 0;
 }
 
 .info .mufaj {
+    color: var(--color-general);
     font-size: 18px;
     margin: 0 0 10px 0;
 }
@@ -246,11 +232,14 @@ button[type="submit"].login_submit {
 }
 
 h3 {
+    color: var(--color-filler-light);
     text-align: center;
     font-weight: bold;
 }
 
 .login_button, .nav-box, .prev_button, .back_ticketpage {
+    background-color: var(--color-filler-light);
+    border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
     display: flex;
@@ -265,6 +254,19 @@ h3 {
     min-height: 50px;
     height: 80px;
     align-items: center;
+}
+
+.leiras, h4, .teremtext {
+    color: var(--color-general);
+}
+
+input {
+    background-color: var(--color-general);
+}
+
+/*hover effects*/
+.nap-gomb:hover, button[type="submit"]:hover, .menusor button:hover {
+    color: var(--color-general);
 }
 
 /* startlap stílus*/
@@ -317,6 +319,8 @@ h3 {
 }
 
 .jobb-bal, .jobb-jobb {
+    background-color: var(--color-filler-light);
+    border-radius: 5px;
     padding: 20px;
     box-sizing: border-box;
     display: flex;
@@ -347,13 +351,15 @@ h3 {
 }
 
 .login_h2 {
+    color: var(--color-general);
     font-weight: bold;
     margin-bottom: 20px;
     text-align: center;
 }
 
 .login_box {
-    border: 1px solid black;
+    background-color: var(--color-filler-light);
+    border-radius: 5px;
     padding: 20px;
     width: 100%;
     box-sizing: border-box;
@@ -385,6 +391,7 @@ form {
 }
 
 form button[type="submit"] {
+    background-color: var(--color-filler-bright);
     margin-top: 10px;
     padding: 10px;
     font-size: 18px;
@@ -413,10 +420,15 @@ form button[type="submit"] {
 }
 
 .login_container p {
+    color: var(--color-main-deep);
     font-weight: bold;
     font-size: 16px;
     text-align: center;
-    margin: 5px;
+    margin: 10px;
+}
+
+button[type="submit"].login_submit {
+    border: 2px solid var(--color-main-light);
 }
 
 /*jegyvasarlas stilus*/
@@ -433,6 +445,7 @@ form button[type="submit"] {
 }
 
 .big_label {
+    color: var(--color-filler-light);
     font-size: 32px;
     font-weight: bold;
 }
@@ -470,6 +483,8 @@ form button[type="submit"] {
 }
 
 .szek_magyarazat, .szek {
+    background-color: var(--color-filler-light);
+    border-radius: 5px;
     width: 40px;
     height: 40px;
     margin: 10px;
@@ -486,17 +501,19 @@ form button[type="submit"] {
 }
 
 .sor p, .terem p , .kijelolt_helyek p {
+    color: var(--color-general);
     margin: 0 15px 0 0;
 }
 
 .vaszon {
+    color: var(--color-general);
     width: 80%;
     text-align: center;
     font-weight: bold;
     letter-spacing: 2px;
     padding-bottom: 8px;
     margin-bottom: 24px;
-    border-bottom: 3px solid mintcream;
+    border-bottom: 3px solid var(--color-general);
 }
 
 .kedvezmeny_lista {
@@ -520,6 +537,10 @@ form button[type="submit"] {
     justify-content: center;
 }
 
+.kedvezmeny, .kedvezmeny_box {
+    color: var(--color-general);
+}
+
 .kedvezmeny {
     width: 170px;
     padding: 0 12px;
@@ -530,6 +551,7 @@ form button[type="submit"] {
 }
 
 .kedvezmeny_button {
+    background-color: var(--color-filler-bright);
     width: 44px;
     cursor: pointer;
     box-sizing: border-box;
@@ -589,12 +611,14 @@ form button[type="submit"] {
 }
 
 .oszlop-szam {
+    color: var(--color-general);
     flex: 1;
     text-align: center;
     font-weight: bold;
 }
 
 .sor-szam {
+    color: var(--color-general);
     width: 25px;
     text-align: center;
     font-weight: bold;
@@ -606,16 +630,16 @@ form button[type="submit"] {
 }
 
 #selected {
-    background-color: #43e898;
+    background-color: var(--color-ok);
 }
 
 #taken {
-    background-color: #de7257;
+    background-color: var(--color-error-light);
 }
 
 #hibaUzenetfog, #hibaUzenetked, #hibaUzenetszek
 {
-    color: #de7257;
+    color: var(--color-error-light);
     font-weight: bold;
     margin-bottom: 10px;
     min-height: 24px;
@@ -623,7 +647,7 @@ form button[type="submit"] {
 
 #kedvezmenyInfoUzenet
 {
-    color: #43e898;
+    color: var(--color-ok);
     font-weight: bold;
     margin-top: 10px;
     margin-bottom: 10px;
@@ -632,7 +656,7 @@ form button[type="submit"] {
 
 #login_err
 {
-    color: #ce2029;
+    color: var(--color-error-deep);
     margin-bottom: 15px;
     text-align: center;
     font-weight: bold;
@@ -655,6 +679,7 @@ form button[type="submit"] {
 }
 
 .napok-szuro .nap-gomb {
+    color: var(--color-filler-light);
     background: none;
     border: none;
     padding: 0;
@@ -666,6 +691,7 @@ form button[type="submit"] {
 }
 
 .nap-gomb.aktiv {
+    color: var(--color-filler-bright);
     background: none;
     opacity: 1;
     cursor: default;
