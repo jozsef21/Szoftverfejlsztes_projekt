@@ -16,7 +16,7 @@
             <h1 onclick="handleKezdolap()" class="title">ABSOLUTE CINEMA</h1>
 
             <div class="auth_buttons">
-                <div class="registration_button" onclick="handleRegistration()">Regisztráció</div>
+                <div class="registration_button" th:unless="${session.user != null}" onclick="handleRegistration()">Regisztráció</div>
                 <div class="login_button" th:if="${session.user != null}" onclick="handleLogout()">Kijelentkezés</div>
                 <div class="login_button" th:unless="${session.user != null}" onclick="handleLogin()">Bejelentkezés</div>
             </div>

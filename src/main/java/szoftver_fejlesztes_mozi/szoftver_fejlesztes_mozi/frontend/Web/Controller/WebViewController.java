@@ -37,13 +37,13 @@ public class WebViewController {
     @GetMapping("/login")
     public String loginOldal() {
         return "login";
-    }*/
+    }
 
     @GetMapping("/regisztracio")
     public String regOldal() {
         return "regisztracio";
     }
-
+*/
     @GetMapping("/logout")
     public String logout(HttpServletRequest request, HttpSession session) {
         session.invalidate();

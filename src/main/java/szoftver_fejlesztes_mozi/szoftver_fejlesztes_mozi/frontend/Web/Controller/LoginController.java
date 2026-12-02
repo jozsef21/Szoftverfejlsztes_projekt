@@ -21,8 +21,10 @@ public class LoginController {
     public String loginForm(HttpServletRequest request, HttpSession session) {
         String referer = request.getHeader("Referer");
 
-        if (referer != null && !referer.contains("/login")) {
+        if (referer != null && !referer.contains("/regisztracio")) {
             session.setAttribute("prevPage", referer);
+        } else if (session.getAttribute("prevPage") == null) {
+            session.setAttribute("prevPage", "/");
         }
 
         return "login";

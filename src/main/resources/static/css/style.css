@@ -704,3 +704,14 @@ button[type="submit"].login_submit {
     cursor: default;
 }
 
+#reg_err {
+    color: #ff4d4d;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+#reg_success {
+    color: #43e898;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
