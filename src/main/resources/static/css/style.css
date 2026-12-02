@@ -28,9 +28,13 @@ body {
     padding: 0 20px 0 10px;
 }
 
+button[type="submit"].login_submit {
+    border: 1px solid #3A506B;
+}
+
 .title, .login_h2, .info .mufaj, .leiras, h4, .teremtext,
 .sor p, .terem p , .kijelolt_helyek p, .vaszon, .kedvezmeny, .kedvezmeny_box,
-.oszlop-szam, .sor-szam, .nap-gomb:hover {
+.oszlop-szam, .sor-szam, .nap-gomb:hover, button[type="submit"]:hover, .menusor button:hover {
     color: mintcream;
 }
 
@@ -79,6 +83,7 @@ body {
 .menusor button {
     padding: 4px 12px;
     cursor: pointer;
+    color: #0B132B;
 }
 
 .start_tartalom, .tartalom {
