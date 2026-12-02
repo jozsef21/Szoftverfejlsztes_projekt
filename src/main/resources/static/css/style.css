@@ -637,3 +637,26 @@ input {
     justify-content: center;
     flex-wrap: wrap;
 }
+
+.napok-szuro {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.nap-gomb {
+    padding: 8px 16px;
+    background-color: #1a2634;
+    color: #43e898;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.nap-gomb.aktiv {
+    background-color: #43e898;
+    color: #000;
+    cursor: none;
+    pointer-events: none;
+}
