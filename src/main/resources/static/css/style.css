@@ -237,7 +237,14 @@ h3 {
     font-weight: bold;
 }
 
-.login_button, .nav-box, .prev_button, .back_ticketpage {
+.auth_buttons {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login_button, .nav-box, .prev_button, .back_ticketpage, .registration_button {
     background-color: var(--color-filler-light);
     border-radius: 5px;
     cursor: pointer;
@@ -246,7 +253,7 @@ h3 {
     justify-content: center;
 }
 
-.login_button {
+.login_button, .registration_button {
     width: 200px;
     max-width: 400px;
     font-size: 20px;
@@ -696,3 +703,4 @@ button[type="submit"].login_submit {
     opacity: 1;
     cursor: default;
 }
+
