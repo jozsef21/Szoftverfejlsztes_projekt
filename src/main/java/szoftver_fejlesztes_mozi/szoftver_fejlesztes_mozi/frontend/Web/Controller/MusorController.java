@@ -53,8 +53,13 @@ public class MusorController {
             if (aktualisDatum.equals(ma)) {
                 megjelenitettNev = "Ma";
             } else {
+                int endIndex = aktualisDatum.getDayOfWeek().getValue();
+                if (endIndex % 6 == 0 || endIndex == 4)
+                {
+                    endIndex = 3;
+                } else endIndex = 2;
                 String nev = aktualisDatum.getDayOfWeek().getDisplayName(TextStyle.FULL, magyarLocale);
-                megjelenitettNev = nev.substring(0, 1).toUpperCase() + nev.substring(1);
+                megjelenitettNev = nev.substring(0, 1).toUpperCase() + nev.substring(1,endIndex);
             }
 
             String aktivStatusz = datumStr.equals(celDatum.toString()) ? "aktiv" : "";

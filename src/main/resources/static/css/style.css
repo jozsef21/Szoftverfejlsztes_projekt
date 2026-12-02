@@ -28,6 +28,30 @@ body {
     padding: 0 20px 0 10px;
 }
 
+.title, .login_h2, .info .mufaj, .leiras, h4, .teremtext,
+.sor p, .terem p , .kijelolt_helyek p, .vaszon, .kedvezmeny, .kedvezmeny_box,
+.oszlop-szam, .sor-szam, .nap-gomb:hover {
+    color: mintcream;
+}
+
+.menusor, form button[type="submit"], .kedvezmeny_button {
+    background-color: #5BC0BE;
+}
+
+.nap-gomb.aktiv {
+    color: #5BC0BE;
+}
+
+.info h2, h3, .big_label, .nap-gomb {
+    color: #adb3c9;
+}
+
+.login_button, .nav-box, .prev_button, .login_box, .menusor button,
+.szek, .szek_magyarazat, .back_ticketpage, .jobb-bal, .jobb-jobb {
+    background-color: #adb3c9;
+    border-radius: 5px;
+}
+
 .logo {
     height: 130px;
     width: 130px;
@@ -40,12 +64,7 @@ body {
     font-size: 28px;
     font-weight: normal;
     margin-left: 20px;
-    color: mintcream;
     cursor: pointer;
-}
-
-.title, .login_h2, .info .mufaj, .leiras, h4, .teremtext {
-    color: mintcream;
 }
 
 .menusor {
@@ -55,10 +74,6 @@ body {
     align-items: center;
     gap: 15px;
     position: relative;
-}
-
-.menusor, form button[type="submit"], .kedvezmeny_button {
-    background-color: #5BC0BE;
 }
 
 .menusor button {
@@ -86,7 +101,7 @@ body {
     width: 800px;
     max-width: 100%;
     height: 50px;
-    background-color: white;
+    background-color: mintcream;
     border: 1px solid black;
     border-radius: 3px;
     display: flex;
@@ -182,7 +197,6 @@ body {
 .teremkep {
     width: 150px;
     flex-shrink: 0;
-    border: 1px solid black;
 }
 
 .kis_menukep {
@@ -219,23 +233,12 @@ body {
 .vetido button {
     padding: 6px 14px;
     cursor: pointer;
-    border: 1px solid grey;
     font-weight: bold;
 }
 
 h3 {
     text-align: center;
     font-weight: bold;
-}
-
-.info h2, h3, .big_label {
-    color: #adb3c9;
-}
-
-.login_button, .nav-box, .prev_button, .login_box, .menusor button,
-.szek, .szek_magyarazat, .back_ticketpage, .jobb-bal, .jobb-jobb {
-    background-color: #adb3c9;
-    border-radius: 5px;
 }
 
 .login_button, .nav-box, .prev_button, .back_ticketpage {
@@ -367,9 +370,9 @@ form {
 .form-group input {
     padding: 8px 10px;
     font-size: 16px;
-    border: 1px solid grey;
     border-radius: 4px;
     box-sizing: border-box;
+    border: none;
 }
 
 form button[type="submit"] {
@@ -379,6 +382,7 @@ form button[type="submit"] {
     font-weight: bold;
     cursor: pointer;
     border-radius: 4px;
+    border: none;
 }
 
 .prev_button, .button_right, .back_ticketpage {
@@ -469,15 +473,13 @@ input {
     margin: 5px;
 }
 
-.sor p, .terem p , .kijelolt_helyek p{
-    color: mintcream;
+.sor p, .terem p , .kijelolt_helyek p {
     margin: 0 15px 0 0;
 }
 
 .vaszon {
     width: 80%;
     text-align: center;
-    color: mintcream;
     font-weight: bold;
     letter-spacing: 2px;
     padding-bottom: 8px;
@@ -504,10 +506,6 @@ input {
     height: 44px;
     align-items: center;
     justify-content: center;
-}
-
-.kedvezmeny, .kedvezmeny_box {
-    color: mintcream;
 }
 
 .kedvezmeny {
@@ -582,14 +580,12 @@ input {
     flex: 1;
     text-align: center;
     font-weight: bold;
-    color: mintcream;
 }
 
 .sor-szam {
     width: 25px;
     text-align: center;
     font-weight: bold;
-    color: mintcream;
     margin-right: 20px;
 }
 
@@ -610,7 +606,7 @@ input {
     color: #de7257;
     font-weight: bold;
     margin-bottom: 10px;
-    min-height: 24px;"
+    min-height: 24px;
 }
 
 #kedvezmenyInfoUzenet
@@ -624,7 +620,7 @@ input {
 
 #login_err
 {
-    color: red;
+    color: #ce2029;
     margin-bottom: 15px;
     text-align: center;
     font-weight: bold;
@@ -640,23 +636,25 @@ input {
 
 .napok-szuro {
     display: flex;
-    gap: 10px;
+    gap: 18px;
     justify-content: center;
+    align-items: center;
     margin: 20px 0;
 }
 
-.nap-gomb {
-    padding: 8px 16px;
-    background-color: #1a2634;
-    color: #43e898;
-    text-decoration: none;
-    border-radius: 5px;
+.napok-szuro .nap-gomb {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.1;
+    font-size: 34px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .nap-gomb.aktiv {
-    background-color: #43e898;
-    color: #000;
-    cursor: none;
-    pointer-events: none;
+    background: none;
+    opacity: 1;
+    cursor: default;
 }
