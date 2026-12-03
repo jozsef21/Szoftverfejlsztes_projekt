@@ -20,6 +20,11 @@ public class KezdolapController {
     }
 
     @FXML
+    private void filmek() {
+        Navigator.goTo("Filmek.fxml", dolgozokGomb);
+    }
+
+    @FXML
     private void kijelentkezes() {
         Navigator.goTo("Bejelentkezes.fxml", dolgozokGomb);
     }

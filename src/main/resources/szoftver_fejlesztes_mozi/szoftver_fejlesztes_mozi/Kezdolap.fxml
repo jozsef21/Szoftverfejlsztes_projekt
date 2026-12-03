@@ -19,6 +19,7 @@
       </Label>
       <Button fx:id="dolgozokGomb" mnemonicParsing="false" onAction="#dolgozok" prefWidth="180.0" text="Dolgozók" />
       <Button mnemonicParsing="false" onAction="#vetitesek" prefWidth="180.0" text="Vetítések" />
+      <Button mnemonicParsing="false" onAction="#filmek" prefWidth="180.0" text="Filmek" />
       <Button mnemonicParsing="false" onAction="#kijelentkezes" prefWidth="180.0" text="Kijelentkezés" />
    </children>
 </VBox>
