@@ -10,7 +10,17 @@
     <div th:replace="~{/fragments :: common-header}"></div>
 
     <div class="tartalom">
-        <div class="reklam"> <span>Hirdetés - Akciós Menü a Büfében!</span> </div>
+        <div class="napok-szuro">
+            <form th:each="nap : ${napokLista}" th:action="@{/musor}" method="get" style="display: inline; margin-right: 5px;">
+                <input type="hidden" name="nap" th:value="${nap.datum}"/>
+                <button type="submit"
+                        th:text="${nap.nev}"
+                        th:classappend="${nap.aktiv}"
+                        class="nap-gomb"
+                        th:disabled="${nap.aktiv == 'aktiv'}">
+                </button>
+            </form>
+        </div>
         <div th:each="entry : ${musorLista}" class="filmblokk">
             <div class="filmkep">
                 <img th:if="${entry.key.plakat != null}" th:src="@{${entry.key.plakat}}" alt="Plakát"/>
@@ -35,6 +45,5 @@
     </div>
 
 </div>
-
 </body>
 </html>

@@ -4,11 +4,7 @@
 <head th:replace="~{fragments :: common-head('Absolute Cinema')}"></head>
 
 <body class="centered_body">
-    <div class="prev_button"
-         th:data-prev="${session.prevPage ?: '/'}"
-         onclick="window.location.href=this.getAttribute('data-prev')">
-        Vissza
-    </div>
+    <div class="prev_button" th:data-prev="${session.prevPage ?: '/'}" onclick="window.location.href=this.getAttribute('data-prev')">Vissza</div>
     <div class="login_container">
         <h2 class="login_h2">Bejelentkezés</h2>
         <div class="login_box">
@@ -24,8 +20,9 @@
                     <input type="password" id="password" name="password" required>
                 </div>
 
-                <button type="submit">Belépés</button>
+                <button class="login_submit" type="submit">Belépés</button>
             </form>
+            <p>Még nincs fiókja? <a th:href="@{/regisztracio}" href="/regisztracio">Regiszráljon itt</a>!</p>
         </div>
     </div>
 </body>

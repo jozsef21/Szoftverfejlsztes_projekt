@@ -54,7 +54,7 @@ public class CsvDataInitializer {
                         String[] p = line.split(",");
                         if (p.length >= 3) {
                             Felhasznalok fh = new Felhasznalok();
-                            fh.setRegisztralt_nev(p[0].trim());
+                            fh.setRegisztraltnev(p[0].trim());
                             fh.setNev(p[1].trim());
                             fh.setJelszo(p[2].trim());
                             felhasznalo.add(fh);

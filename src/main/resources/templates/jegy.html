@@ -31,7 +31,7 @@
                         <span class="sor-szam-ures"></span>
                     </div>
                     <div class="szek-sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
-                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}"></span>
+                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1} + '.sor'"></span>
                         <div class="szek-kontener">
                             <div class="szek"
                                  th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
@@ -39,7 +39,7 @@
                                  onclick="szekKattintas(this)">
                             </div>
                         </div>
-                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}"></span>
+                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}+ '.sor'"></span>
                     </div>
 
                     <div class="vaszon">Vászon</div>
