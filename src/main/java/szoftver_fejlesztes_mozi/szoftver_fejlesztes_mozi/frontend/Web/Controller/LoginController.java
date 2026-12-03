@@ -40,8 +40,10 @@ public class LoginController {
         if (loggedInUser == null) {
             model.addAttribute("error", "Hibás felhasználónév vagy jelszó");
             model.addAttribute("loginFailed", true);
+            model.addAttribute("username", username);
             return "login";
         }
+
         session.setAttribute("user", loggedInUser);
         String prevPage = (String) session.getAttribute("prevPage");
         session.removeAttribute("prevPage");
