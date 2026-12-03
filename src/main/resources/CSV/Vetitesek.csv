@@ -1,64 +1,63 @@
-Filmek_id,Termek_id,Kezdes_idopont,alapar
-A cápa,1,2026-12-02T10:00,3000
-E.T. A földönkívüli,2,2026-12-02T13:00,3000
-A keresztapa,3,2026-12-02T16:00,3000
-Mátrix,2,2026-12-02T10:00,3000
-A remény rabjai,3,2026-12-02T10:00,3000
-A keresztapa II,1,2026-12-02T13:00,3000
-A sötét lovag,1,2026-12-02T16:00,3000
-Schindler listája,2,2026-12-02T16:00,3000
-Ponyvaregény,3,2026-12-02T13:00,3000
-Forrest Gump,1,2026-12-03T10:00,3000
-Harcosok klubja,1,2026-12-03T13:00,3000
-A bárányok hallgatnak,1,2026-12-03T16:00,3000
-Ryan közlegény megmentése,2,2026-12-03T10:00,3000
-Halálsoron,2,2026-12-03T13:00,3000
-Terminátor - A halálosztó,2,2026-12-03T16:00,3000
-Terminátor 2.-Az ítélet napja,3,2026-12-03T10:00,3000
-Gladiátor,3,2026-12-03T13:00,3000
-Az oroszlánkirály,3,2026-12-03T16:00,3000
-León a profi,1,2026-12-04T10:00,3000
-Életrevalók,1,2026-12-04T13:00,3000
-Django elszabadul,1,2026-12-04T16:00,3000
-WALL-E,2,2026-12-04T10:00,3000
-Az elveszet frigyláda fosztogatói,2,2026-12-04T13:00,3000
-Becstelen brigantyk,2,2026-12-04T16:00,3000
-Ragyogás,3,2026-12-04T10:00,3000
-Odüsszeia,3,2026-12-04T13:00,3000
-Coco,3,2026-12-04T16:00,3000
-Toy Story,1,2026-12-05T10:00,3000
-Joker,1,2026-12-05T13:00,3000
-Toy Story 3,1,2026-12-05T16:00,3000
-A sebhelyesarcú,2,2026-12-05T10:00,3000
-Fel!,2,2026-12-05T13:00,3000
-Drágán add az életed!,2,2026-12-05T16:00,3000
-Indiana Jones és az utolsó kereszteslovag,3,2026-12-05T10:00,3000
-Truman Show,3,2026-12-05T13:00,3000
-A Wall Street farkasa,3,2026-12-05T16:00,3000
-Oppenheimer,1,2026-12-06T10:00,3000
-Top Gun: Maverick,1,2026-12-06T13:00,3000
-Némó Nyomában,1,2026-12-06T16:00,3000
-A Hail Mary-küldetes,2,2026-12-06T10:00,3000
-Gyalog galopp,2,2026-12-06T13:00,3000
-Kapj el ha tudsz,2,2026-12-06T16:00,3000
-Agymanók,3,2026-12-06T10:00,3000
-L'ecsó,3,2026-12-06T13:00,3000
-Mad Max: A harag útja,3,2026-12-06T16:00,3000
-Így neveld a sárkányodat,1,2026-12-07T10:00,3000
-Szörny RT.,1,2026-12-07T13:00,3000
-A Karib-tenger kalózai: A Fekete Gyöngy átka,1,2026-12-07T16:00,3000
-Rocky,2,2026-12-07T10:00,3000
-A hihetetlen Család,2,2026-12-07T13:00,3000
-Az ördögűző,2,2026-12-07T16:00,3000
-Terminátor 3. - A gépek lázadása,3,2026-12-07T10:00,3000
-Toy Story 2,3,2026-12-07T13:00,3000
-Toy Story 4,3,2026-12-07T16:00,3000
-Toy Story 5,1,2026-12-08T10:00,3000
-Így neveld a sárkányodat 2,1,2026-12-08T13:00,3000
-Top Gun,1,2026-12-08T16:00,3000
-Dűne,2,2026-12-08T10:00,3000
-Dűne: Második rész,2,2026-12-08T13:00,3000
-Dűne: Harmadik rész,2,2026-12-08T16:00,3000
-Kill Bill,3,2026-12-08T10:00,3000
-Kill Bill 2.,3,2026-12-08T13:00,3000
-Kingsman: A titkos szolgálat,3,2026-12-08T16:00,3000
+film_cim;terem_id;kezdes_idopont;alapar
+A cápa;1;2026-12-02T10:00;3000
+E.T. A földönkívüli;2;2026-12-02T13:00;3000
+A keresztapa;3;2026-12-02T16:00;3000
+Mátrix;2;2026-12-02T10:00;3000
+A remény rabjai;3;2026-12-02T10:00;3000
+A keresztapa II;1;2026-12-02T13:00;3000
+A sötét lovag;1;2026-12-02T16:00;3000
+Schindler listája;2;2026-12-02T16:00;3000
+Ponyvaregény;3;2026-12-02T13:00;3000
+Forrest Gump;1;2026-12-03T10:00;3000
+Harcosok klubja;1;2026-12-03T13:00;3000
+A bárányok hallgatnak;1;2026-12-03T16:00;3000
+Ryan közlegény megmentése;2;2026-12-03T10:00;3000
+Halálsoron;2;2026-12-03T13:00;3000
+Terminátor - A halálosztó;2;2026-12-03T16:00;3000
+Terminátor 2.-Az ítélet napja;3;2026-12-03T10:00;3000
+Gladiátor;3;2026-12-03T13:00;3000
+Az oroszlánkirály;3;2026-12-03T16:00;3000
+Életrevalók;1;2026-12-04T13:00;3000
+Django elszabadul;1;2026-12-04T16:00;3000
+WALL-E;2;2026-12-04T10:00;3000
+Az elveszet frigyláda fosztogatói;2;2026-12-04T13:00;3000
+Becstelen brigantyk;2;2026-12-04T16:00;3000
+Ragyogás;3;2026-12-04T10:00;3000
+Odüsszeia;3;2026-12-04T13:00;3000
+Coco;3;2026-12-04T16:00;3000
+Toy Story;1;2026-12-05T10:00;3000
+Joker;1;2026-12-05T13:00;3000
+Toy Story 3;1;2026-12-05T16:00;3000
+A sebhelyesarcú;2;2026-12-05T10:00;3000
+Fel!;2;2026-12-05T13:00;3000
+Drágán add az életed!;2;2026-12-05T16:00;3000
+Indiana Jones és az utolsó kereszteslovag;3;2026-12-05T10:00;3000
+Truman Show;3;2026-12-05T13:00;3000
+A Wall Street farkasa;3;2026-12-05T16:00;3000
+Oppenheimer;1;2026-12-06T10:00;3000
+Top Gun: Maverick;1;2026-12-06T13:00;3000
+Némó Nyomában;1;2026-12-06T16:00;3000
+A Hail Mary-küldetes;2;2026-12-06T10:00;3000
+Gyalog galopp;2;2026-12-06T13:00;3000
+Kapj el ha tudsz;2;2026-12-06T16:00;3000
+Agymanók;3;2026-12-06T10:00;3000
+L'ecsó;3;2026-12-06T13:00;3000
+Mad Max: A harag útja;3;2026-12-06T16:00;3000
+Így neveld a sárkányodat;1;2026-12-07T10:00;3000
+Szörny RT.;1;2026-12-07T13:00;3000
+A Karib-tenger kalózai: A Fekete Gyöngy átka;1;2026-12-07T16:00;3000
+Rocky;2;2026-12-07T10:00;3000
+A hihetetlen Család;2;2026-12-07T13:00;3000
+Az ördögűző;2;2026-12-07T16:00;3000
+Terminátor 3. - A gépek lázadása;3;2026-12-07T10:00;3000
+Toy Story 2;3;2026-12-07T13:00;3000
+Toy Story 4;3;2026-12-07T16:00;3000
+Toy Story 5;1;2026-12-08T10:00;3000
+Így neveld a sárkányodat 2;1;2026-12-08T13:00;3000
+Top Gun;1;2026-12-08T16:00;3000
+Dűne;2;2026-12-08T10:00;3000
+Dűne: Második rész;2;2026-12-08T13:00;3000
+Dűne: Harmadik rész;2;2026-12-08T16:00;3000
+Kill Bill;3;2026-12-08T10:00;3000
+Kill Bill 2.;3;2026-12-08T13:00;3000
+Kingsman: A titkos szolgálat;3;2026-12-08T16:00;3000

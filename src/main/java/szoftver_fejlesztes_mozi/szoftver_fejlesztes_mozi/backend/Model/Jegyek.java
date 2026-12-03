@@ -18,16 +18,14 @@ public class Jegyek {
     @ManyToOne
     @JoinColumn(name = "vetites_id")
     private Vetitesek vetites;
-
     @ManyToOne
     @JoinColumn(name = "regisztralt_nev")
     private Felhasznalok regisztraltNev;
-
     @ManyToOne
     @JoinColumn(name = "elnevezes")
     private Kedvezmenyek kedvezmenyNev;
-
     private Integer sorszam;
     private Integer oszlopszam;
     private Integer veglegesAr;
+
 }
