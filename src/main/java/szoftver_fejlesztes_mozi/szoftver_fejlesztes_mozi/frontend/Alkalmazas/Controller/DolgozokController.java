@@ -45,14 +45,14 @@ public class DolgozokController {
     private void dolgozoHozzaadas() {
         TextField nev = new TextField();
         nev.setPromptText("Név");
-        TextField beosztas = new TextField();
-        beosztas.setPromptText("munkakor");
+        ComboBox<String> beosztasCombo = new ComboBox<>(FXCollections.observableArrayList("Pénztáros", "Jegykezelő", "Büfés"));
+        beosztasCombo.setPromptText("Válassz munkakört");
 
         GridPane racs = new GridPane();
         racs.setHgap(10);
         racs.setVgap(10);
         racs.addRow(0, new Label("Név:"), nev);
-        racs.addRow(1, new Label("Beosztás:"), beosztas);
+        racs.addRow(1, new Label("Beosztás:"), beosztasCombo);
 
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Dolgozó hozzáadása");
@@ -60,12 +60,21 @@ public class DolgozokController {
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
         Optional<ButtonType> eredmeny = dialog.showAndWait();
-        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK
-                && !nev.getText().trim().isEmpty() && !beosztas.getText().trim().isEmpty()) {
+        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
+            String dolgozoNev = nev.getText().trim();
+            String kivasztottMunkakor = beosztasCombo.getValue();
+
+            // Validálás
+            if (dolgozoNev.isEmpty() || kivasztottMunkakor == null || kivasztottMunkakor.isEmpty()) {
+                new Alert(Alert.AlertType.WARNING, "Add meg a nevet és válassz munkakört!").showAndWait();
+                return;
+            }
+
             Dolgozok uj = Dolgozok.builder()
-                    .nev(nev.getText().trim())
-                    .munkakor(beosztas.getText().trim())
+                    .nev(dolgozoNev)
+                    .munkakor(kivasztottMunkakor)
                     .build();
+
             dolgozokRepository.save(uj);
             adatokBetolteseAdatbazisbol();
         }
