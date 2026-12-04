@@ -29,7 +29,6 @@ public class FilmekController {
     @FXML private TableColumn<Filmek, String> rendezoOszlop;
     @FXML private TableColumn<Filmek, Integer> evOszlop;
     @FXML private TableColumn<Filmek, String> mufajOszlop;
-    @FXML private TableColumn<Filmek, String> plakatOszlop;
 
     private ObservableList<Filmek> filmekLista = FXCollections.observableArrayList();
 
@@ -43,7 +42,6 @@ public class FilmekController {
         rendezoOszlop.setCellValueFactory(new PropertyValueFactory<>("rendezo"));
         evOszlop.setCellValueFactory(new PropertyValueFactory<>("kiadas_ev"));
         mufajOszlop.setCellValueFactory(new PropertyValueFactory<>("mufaj"));
-        plakatOszlop.setCellValueFactory(new PropertyValueFactory<>("plakat"));
         tabla.setItems(filmekLista);
         adatokBetolteseAdatbazisbol();
     }
@@ -58,13 +56,11 @@ public class FilmekController {
         TextField cim = new TextField();
         cim.setPromptText("Cím");
         TextField rendezo = new TextField();
-        rendezo.setPromptText("Rendező");
+        rendezo.setPromptText("Rendező(k)");
         TextField ev = new TextField();
         ev.setPromptText("Kiadás éve");
         TextField mufaj = new TextField();
-        mufaj.setPromptText("Műfaj");
-        TextField plakat = new TextField();
-        plakat.setPromptText("Plakát");
+        mufaj.setPromptText("Műfaj(ok)");
 
         GridPane racs = new GridPane();
         racs.setHgap(10);
@@ -73,7 +69,6 @@ public class FilmekController {
         racs.addRow(1, new Label("Rendező:"), rendezo);
         racs.addRow(2, new Label("Kiadás éve:"), ev);
         racs.addRow(3, new Label("Műfaj:"), mufaj);
-        racs.addRow(4, new Label("Plakát:"), plakat);
 
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Film hozzáadása");
@@ -82,7 +77,9 @@ public class FilmekController {
 
         Optional<ButtonType> eredmeny = dialog.showAndWait();
         if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
-            if (cim.getText().trim().isEmpty() || rendezo.getText().trim().isEmpty()
+            String filmCim = cim.getText().trim();
+
+            if (filmCim.isEmpty() || rendezo.getText().trim().isEmpty()
                     || ev.getText().trim().isEmpty() || mufaj.getText().trim().isEmpty()) {
                 new Alert(Alert.AlertType.WARNING, "Töltsd ki az összes mezőt!").showAndWait();
                 return;
@@ -94,16 +91,22 @@ public class FilmekController {
                 new Alert(Alert.AlertType.WARNING, "A kiadás éve szám legyen!").showAndWait();
                 return;
             }
-            if (filmekRepository.existsById(cim.getText().trim())) {
+            if (filmekRepository.existsById(filmCim)) {
                 new Alert(Alert.AlertType.WARNING, "Ilyen című film már létezik!").showAndWait();
                 return;
             }
-            Filmek uj = new Filmek();
-            uj.setCim(cim.getText().trim());
-            uj.setRendezo(rendezo.getText().trim());
-            uj.setKiadas_ev(evSzam);
-            uj.setMufaj(mufaj.getText().trim());
-            uj.setPlakat(plakat.getText().trim());
+
+            String formatumCim = filmCim.replace(" ", "_");
+            String generatedPlakatPath = "/images/plakat/" + formatumCim + ".jpg";
+
+            Filmek uj = Filmek.builder()
+                    .cim(filmCim)
+                    .rendezo(rendezo.getText().trim())
+                    .kiadas_ev(evSzam)
+                    .mufaj(mufaj.getText().trim())
+                    .plakat(generatedPlakatPath)
+                    .build();
+
             filmekRepository.save(uj);
             adatokBetolteseAdatbazisbol();
         }
