@@ -8,7 +8,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import org.springframework.stereotype.Component;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Dolgozok;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.DolgozokRepository;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Alkalmazas.DolgozokService;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +16,7 @@ import java.util.Optional;
 @Component
 public class DolgozokController {
 
-    private final DolgozokRepository dolgozokRepository;
+    private final DolgozokService dolgozokService;
 
     @FXML private TableView<Dolgozok> tabla;
     @FXML private TableColumn<Dolgozok, String> nevOszlop;
@@ -24,8 +24,8 @@ public class DolgozokController {
 
     private ObservableList<Dolgozok> dolgozokLista = FXCollections.observableArrayList();
 
-    public DolgozokController(DolgozokRepository dolgozokRepository) {
-        this.dolgozokRepository = dolgozokRepository;
+    public DolgozokController(DolgozokService dolgozokService) {
+        this.dolgozokService = dolgozokService;
     }
 
     @FXML
@@ -37,7 +37,7 @@ public class DolgozokController {
     }
 
     private void adatokBetolteseAdatbazisbol() {
-        List<Dolgozok> adatok = dolgozokRepository.findAll();
+        List<Dolgozok> adatok = dolgozokService.getAllDolgozok();
         dolgozokLista.setAll(adatok);
     }
 
@@ -64,18 +64,12 @@ public class DolgozokController {
             String dolgozoNev = nev.getText().trim();
             String kivasztottMunkakor = beosztasCombo.getValue();
 
-            // Validálás
             if (dolgozoNev.isEmpty() || kivasztottMunkakor == null || kivasztottMunkakor.isEmpty()) {
                 new Alert(Alert.AlertType.WARNING, "Add meg a nevet és válassz munkakört!").showAndWait();
                 return;
             }
 
-            Dolgozok uj = Dolgozok.builder()
-                    .nev(dolgozoNev)
-                    .munkakor(kivasztottMunkakor)
-                    .build();
-
-            dolgozokRepository.save(uj);
+            dolgozokService.saveDolgozo(dolgozoNev, kivasztottMunkakor);
             adatokBetolteseAdatbazisbol();
         }
     }
@@ -87,7 +81,7 @@ public class DolgozokController {
             new Alert(Alert.AlertType.WARNING, "Válassz ki egy dolgozót a listából!").showAndWait();
             return;
         }
-        dolgozokRepository.delete(kivalasztott);
+        dolgozokService.deleteDolgozo(kivalasztott);
         adatokBetolteseAdatbazisbol();
     }
 
