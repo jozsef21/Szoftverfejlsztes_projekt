@@ -1,6 +1,6 @@
 package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend;
 
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.BackendManager;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Manager.BackendManager;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 

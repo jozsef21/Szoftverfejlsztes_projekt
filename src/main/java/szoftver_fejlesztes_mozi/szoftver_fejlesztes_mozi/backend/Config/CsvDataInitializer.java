@@ -1,4 +1,4 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Config;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -26,7 +26,6 @@ public class CsvDataInitializer {
                                      TermekRepository teremRepo,
                                      VetitesekRepository vetitesRepo) {
         return args -> {
-            // 1. Dolgozók betöltése
             if (dolgRepo.count() == 0) {
                 List<Dolgozok> dolgozo = new ArrayList<>();
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(
@@ -50,7 +49,6 @@ public class CsvDataInitializer {
                 }
             }
 
-            // 2. Felhasználók betöltése
             if (felhRepo.count() == 0) {
                 List<Felhasznalok> felhasznalo = new ArrayList<>();
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(
@@ -75,7 +73,6 @@ public class CsvDataInitializer {
                 }
             }
 
-            // 3. Kedvezmények betöltése
             if (kedvRepo.count() == 0) {
                 List<Kedvezmenyek> kedvezmeny = new ArrayList<>();
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(
@@ -99,7 +96,6 @@ public class CsvDataInitializer {
                 }
             }
 
-            // 4. Vetítések, Filmek, Termek és Jegyek betöltése
             if (vetitesRepo.count() == 0) {
                 if (filmRepo.count() == 0) {
                     List<Filmek> filmek = new ArrayList<>();
@@ -136,7 +132,6 @@ public class CsvDataInitializer {
                         while ((line = reader.readLine()) != null) {
                             if (firstLine) { firstLine = false; continue; }
                             String[] p = line.split(",");
-                            // Itt már az alapadatot is olvassuk (4. oszlop: alapar)
                             if (p.length >= 4) {
                                 termek.add(Termek.builder()
                                         .nev(p[0].trim())
@@ -161,7 +156,6 @@ public class CsvDataInitializer {
                     while ((line = reader.readLine()) != null) {
                         if (firstLine) { firstLine = false; continue; }
                         String[] p = line.split(";");
-                        // Itt már nincs szükség az árra, mert a teremben van
                         if (p.length >= 3) {
                             Filmek film = filmRepo.findById(p[0].trim()).orElse(null);
                             Termek terem = teremRepo.findById(Integer.parseInt(p[1].trim())).orElse(null);

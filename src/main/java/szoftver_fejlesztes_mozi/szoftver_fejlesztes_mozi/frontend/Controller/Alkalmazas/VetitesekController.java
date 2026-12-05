@@ -1,4 +1,4 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Alkalmazas.Controller;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Controller.Alkalmazas;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;

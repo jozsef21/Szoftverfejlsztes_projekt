@@ -1,4 +1,4 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Alkalmazas.Controller;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Controller.Alkalmazas;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

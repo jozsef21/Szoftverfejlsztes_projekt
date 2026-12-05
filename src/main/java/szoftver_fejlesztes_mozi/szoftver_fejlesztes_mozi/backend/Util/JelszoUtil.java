@@ -1,4 +1,4 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Util;
 
 public class JelszoUtil {
 

@@ -6,7 +6,7 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Felhaszna
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.FelhasznalokRepository;
 
 import java.util.Optional;
-import static szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.JelszoUtil.shiftPassword;
+import static szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Util.JelszoUtil.shiftPassword;
 
 @Service
 public class LoginService {

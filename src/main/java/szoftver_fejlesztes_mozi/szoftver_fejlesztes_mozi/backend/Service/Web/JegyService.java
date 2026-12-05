@@ -5,7 +5,7 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.*;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.JegyekRepository;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.KedvezmenyekRepository;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.VetitesekRepository;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Web.Controller.HelyfoglalasRequest;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Controller.Web.HelyfoglalasRequest;
 
 import java.util.ArrayList;
 import java.util.HashMap;

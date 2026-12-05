@@ -1,4 +1,4 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Alkalmazas;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Launcher;
 
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.MoziSzerverApplication;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Alkalmazas.Controller.Navigator;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Controller.Alkalmazas.Navigator;
 
 import java.util.Optional;
 

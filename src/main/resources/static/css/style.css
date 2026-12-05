@@ -160,6 +160,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 .teremkep img
 {
@@ -193,8 +194,12 @@ body {
 }
 
 .kis_menukep {
-    border: 1px solid black; /*csak azert van itt, hogy latszodjon*/
-    flex: 1;
+    height: 140px;
+}
+.kis_menukep img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .info {

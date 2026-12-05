@@ -1,4 +1,4 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Web.Controller;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Controller.Web;
 
 import lombok.Data;
 import java.util.List;

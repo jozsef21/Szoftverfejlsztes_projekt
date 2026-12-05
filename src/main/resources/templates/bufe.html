@@ -10,34 +10,55 @@
     <div th:replace="~{/fragments :: common-header}"></div>
 
     <div class="tartalom">
-        <div class="reklam"> <span>Hirdetés - Akciós Menü a Büfében!</span> </div>
-
         <div class="kis_blokk_container">
             <div class="kis_menublokk">
-                <div class="kis_menukep"></div>
+                <div class="kis_menukep">
+                    <img th:src="@{/images/popcorn.png}" alt="Popcorn" />
+                </div>
                 <h3>Popcorn</h3>
             </div>
             <div class="kis_menublokk">
-                <div class="kis_menukep"></div>
+                <div class="kis_menukep">
+                    <img th:src="@{/images/uditok.png}" alt="Üdítők" />
+                </div>
                 <h3>Üdítők</h3>
             </div>
             <div class="kis_menublokk">
-                <div class="kis_menukep"></div>
+                <div class="kis_menukep">
+                    <img th:src="@{/images/nachos.png}" alt="Nachos" />
+                </div>
                 <h3>Nachos</h3>
             </div>
         </div>
-
         <div class="menublokk">
             <div class="info">
-                <h2>menü 1</h2>
-                <p class="leiras">ez a menü leírása</p>
+                <h4>Popcorn</h4>
+                <p class="leiras">Kicsi: <strong>1 200 Ft</strong> | Közepes: <strong>1 600 Ft</strong> | Nagy: <strong>2 000 Ft</strong></p>
+                <h4>Üdítők</h4>
+                <p class="leiras">0,5 l: <strong>800 Ft</strong> | 0,75 l: <strong>1 000 Ft</strong> | 1,0 l: <strong>1 300 Ft</strong></p>
+                <h4>Nachos </h4>
+                <p class="leiras">Ropogós nachos választható sajt- vagy salsamártogatóssal — <strong>1 800 Ft</strong></p>
+            </div>
+        </div>
+        <div class="menublokk">
+            <div class="info">
+                <h2>Klasszikus Mozi Menük</h2>
+                <h4 class="leiras">Közepes</h4>
+                <p class="leiras">1x Közepes popcorn + 1x Közepes üdítő (0,75 l) — <strong>2 300 Ft</strong></p>
+                <h4 class="leiras">Nagy</h4>
+                <p class="leiras">1x Nagy popcorn + 1x Nagy üdítő (1,0 l) — <strong>2 900 Ft</strong></p>
+                <h4 class="leiras">Páros</h4>
+                <p class="leiras">1x Nagy popcorn + 2x Közepes üdítő (0,75 l) — <strong>3 200 Ft</strong></p>
             </div>
         </div>
 
         <div class="menublokk">
             <div class="info">
-                <h2>menü 2</h2>
-                <p class="leiras">ez a menü leírása</p>
+                <h2>Nachos Menük</h2>
+                <h4 class="leiras">Közepes</h4>
+                <p class="leiras">1x Nachos (mártogatóssal) + 1x Közepes üdítő (0,75 l) — <strong>2 600 Ft</strong></p>
+                <h4 class="leiras">Nagy</h4>
+                <p class="leiras">1x Nachos (mártogatóssal) + 1x Nagy üdítő (1,0 l) — <strong>2 800 Ft</strong></p>
             </div>
         </div>
     </div>

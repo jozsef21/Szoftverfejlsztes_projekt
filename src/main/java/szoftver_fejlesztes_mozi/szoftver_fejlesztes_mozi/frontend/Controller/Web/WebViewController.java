@@ -1,10 +1,9 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Web.Controller;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Controller.Web;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class WebViewController {

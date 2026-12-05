@@ -1,4 +1,4 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Config;
 
 import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Component;
@@ -15,25 +15,19 @@ public class CsvExportListener {
 
     private final DolgozokRepository dolgRepo;
     private final FelhasznalokRepository felhRepo;
-    private final KedvezmenyekRepository kedvRepo;
     private final FilmekRepository filmRepo;
-    private final TermekRepository teremRepo;
     private final VetitesekRepository vetitesRepo;
     private final JegyekRepository jegyRepo;
 
     // Modern konstruktoros injektálás (@Autowired nem szükséges egynél több konstruktornál)
     public CsvExportListener(DolgozokRepository dolgRepo,
                              FelhasznalokRepository felhRepo,
-                             KedvezmenyekRepository kedvRepo,
                              FilmekRepository filmRepo,
-                             TermekRepository teremRepo,
                              VetitesekRepository vetitesRepo,
                              JegyekRepository jegyRepo) {
         this.dolgRepo = dolgRepo;
         this.felhRepo = felhRepo;
-        this.kedvRepo = kedvRepo;
         this.filmRepo = filmRepo;
-        this.teremRepo = teremRepo;
         this.vetitesRepo = vetitesRepo;
         this.jegyRepo = jegyRepo;
     }
@@ -43,7 +37,6 @@ public class CsvExportListener {
         System.out.println("Alkalmazás leállása: Összes adat mentése CSV fájlokba...");
         String basePath = "src/main/resources/CSV/";
 
-        // 1. Dolgozók mentése (vessző elválasztás)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Dolgozok.csv", StandardCharsets.UTF_8))) {
             writer.write("nev,munkakor");
             writer.newLine();
@@ -55,7 +48,6 @@ public class CsvExportListener {
             System.out.println("Hiba Dolgozók mentésekor: " + e.getMessage());
         }
 
-        // 2. Felhasználók mentése (pontosvessző elválasztás)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Felhasznalok.csv", StandardCharsets.UTF_8))) {
             writer.write("regisztraltnev;nev;jelszo");
             writer.newLine();
@@ -67,19 +59,6 @@ public class CsvExportListener {
             System.out.println("Hiba Felhasználók mentésekor: " + e.getMessage());
         }
 
-        // 3. Kedvezmények mentése (vessző elválasztás)
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Kedvezmenyek.csv", StandardCharsets.UTF_8))) {
-            writer.write("elnevezes,szazalek");
-            writer.newLine();
-            for (Kedvezmenyek k : kedvRepo.findAll()) {
-                writer.write(k.getElnevezes() + "," + k.getSzazalek());
-                writer.newLine();
-            }
-        } catch (IOException e) {
-            System.out.println("Hiba Kedvezmények mentésekor: " + e.getMessage());
-        }
-
-        // 4. Filmek mentése (pontosvessző elválasztás)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Filmek.csv", StandardCharsets.UTF_8))) {
             writer.write("cim;rendezo;kiadas_ev;mufaj;plakat");
             writer.newLine();
@@ -91,19 +70,6 @@ public class CsvExportListener {
             System.out.println("Hiba Filmek mentésekor: " + e.getMessage());
         }
 
-        // 5. Termek mentése (vessző elválasztás - bekerült az alapar)
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Termek.csv", StandardCharsets.UTF_8))) {
-            writer.write("nev,sorok_szama,oszlopk_szama,alapar");
-            writer.newLine();
-            for (Termek t : teremRepo.findAll()) {
-                writer.write(t.getNev() + "," + t.getSorok_szama() + "," + t.getOszlopk_szama() + "," + t.getAlapar());
-                writer.newLine();
-            }
-        } catch (IOException e) {
-            System.out.println("Hiba Termek mentésekor: " + e.getMessage());
-        }
-
-        // 6. Vetítések mentése (pontosvessző elválasztás - kikerült az alapar)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Vetitesek.csv", StandardCharsets.UTF_8))) {
             writer.write("film_cim;terem_id;kezdes_idopont");
             writer.newLine();
@@ -117,7 +83,6 @@ public class CsvExportListener {
             System.out.println("Hiba Vetítések mentésekor: " + e.getMessage());
         }
 
-        // 7. Jegyek mentése (pontosvessző elválasztás)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Jegyek.csv", StandardCharsets.UTF_8))) {
             writer.write("vetites_id;regisztralt_nev;kedvezmeny_elnevezes;sorszam;oszlopszam;vegleges_ar");
             writer.newLine();

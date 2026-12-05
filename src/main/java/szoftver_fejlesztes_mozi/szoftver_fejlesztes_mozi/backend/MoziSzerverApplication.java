@@ -3,7 +3,7 @@ package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Alkalmazas.Controller.Navigator;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Controller.Alkalmazas.Navigator;
 
 @SpringBootApplication(scanBasePackages = "szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi")
 public class MoziSzerverApplication {
