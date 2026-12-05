@@ -28,7 +28,6 @@
                 <TableColumn fx:id="rendezoOszlop" prefWidth="160.0" text="Rendező" />
                 <TableColumn fx:id="evOszlop" prefWidth="80.0" text="Kiadás éve" />
                 <TableColumn fx:id="mufajOszlop" prefWidth="120.0" text="Műfaj" />
-                <TableColumn fx:id="plakatOszlop" prefWidth="200.0" text="Plakát" />
             </columns>
             <columnResizePolicy>
                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

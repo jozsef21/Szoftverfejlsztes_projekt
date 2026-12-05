@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -34,6 +35,7 @@ public class JavaFXApplication extends Application {
         Scene scene = new Scene(root, 800, 600);
         scene.getStylesheets().add(getClass().getResource("/static/css/manager.css").toExternalForm());
         stage.setTitle("Mozi Menedzser Rendszer");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/static/images/logo_icon.png")));
         stage.setScene(scene);
         stage.show();
     }

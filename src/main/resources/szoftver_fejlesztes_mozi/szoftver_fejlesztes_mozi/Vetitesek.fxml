@@ -26,7 +26,8 @@
          <columns>
             <TableColumn fx:id="filmOszlop" prefWidth="250.0" text="Film" />
             <TableColumn fx:id="teremOszlop" prefWidth="150.0" text="Terem" />
-            <TableColumn fx:id="idopontOszlop" prefWidth="200.0" text="Időpont" />
+            <TableColumn fx:id="datumOszlop" prefWidth="150.0" text="Dátum" />
+            <TableColumn fx:id="idoOszlop" prefWidth="100.0" text="Időpont" />
          </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
