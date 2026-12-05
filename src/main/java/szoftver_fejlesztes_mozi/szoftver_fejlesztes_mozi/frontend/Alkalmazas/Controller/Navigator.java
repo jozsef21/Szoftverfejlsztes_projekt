@@ -7,7 +7,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import lombok.Setter;
 import org.springframework.context.ApplicationContext;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Main;
 
 import java.io.IOException;
 

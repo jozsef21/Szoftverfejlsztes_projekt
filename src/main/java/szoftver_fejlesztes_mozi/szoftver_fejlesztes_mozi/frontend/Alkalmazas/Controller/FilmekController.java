@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Filmek;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Alkalmazas.FilmekService;
 
-import java.time.Year;
 import java.util.List;
 import java.util.Optional;
 

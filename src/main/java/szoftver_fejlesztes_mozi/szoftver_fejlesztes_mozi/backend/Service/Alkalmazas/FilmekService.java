@@ -47,4 +47,10 @@ public class FilmekService {
     public void deleteFilm(Filmek film) {
         filmekRepository.delete(film);
     }
+
+    public List<Filmek> getRandomFilmek(int limit) {
+        List<Filmek> filmek = filmekRepository.findAll();
+        java.util.Collections.shuffle(filmek);
+        return filmek.stream().limit(limit).collect(java.util.stream.Collectors.toList());
+    }
 }

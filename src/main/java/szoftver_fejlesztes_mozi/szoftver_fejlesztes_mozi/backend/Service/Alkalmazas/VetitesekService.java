@@ -55,7 +55,6 @@ public class VetitesekService {
         String teljesIdopontStr = datum.toString() + "T" + ido;
         LocalDateTime parsedDateTime = LocalDateTime.parse(teljesIdopontStr);
 
-        // Alapár meghatározása: VIP terem esetén 5000, egyébként 3000
         int alapAr = (terem.getNev() != null && terem.getNev().toLowerCase().contains("vip")) ? 5000 : 3000;
 
         Vetitesek uj = Vetitesek.builder()
