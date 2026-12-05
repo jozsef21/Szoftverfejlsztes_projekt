@@ -6,6 +6,7 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Felhaszna
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.FelhasznalokRepository;
 
 import java.util.Optional;
+import static szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.JelszoUtil.shiftPassword;
 
 @Service
 public class LoginService {
@@ -33,17 +34,4 @@ public class LoginService {
         return null;
     }
 
-    private String shiftPassword(String password) {
-        StringBuilder shifted = new StringBuilder();
-        for (char c : password.toCharArray()) {
-            if (Character.isLetter(c)) {
-                char base = Character.isLowerCase(c) ? 'a' : 'A';
-                char shiftedChar = (char) ((c - base + 8) % 26 + base);
-                shifted.append(shiftedChar);
-            } else {
-                shifted.append(c);
-            }
-        }
-        return shifted.toString();
-    }
 }

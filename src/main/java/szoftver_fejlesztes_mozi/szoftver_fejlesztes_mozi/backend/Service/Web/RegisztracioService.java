@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Felhasznalok;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.FelhasznalokRepository;
+import static szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.JelszoUtil.shiftPassword;
 
 @Service
 public class RegisztracioService {
@@ -28,18 +29,5 @@ public class RegisztracioService {
 
         userRepository.save(newUser);
         return true;
-    }
-    private String shiftPassword(String password) {
-        StringBuilder shifted = new StringBuilder();
-        for (char c : password.toCharArray()) {
-            if (Character.isLetter(c)) {
-                char base = Character.isLowerCase(c) ? 'a' : 'A';
-                char shiftedChar = (char) ((c - base + 8) % 26 + base);
-                shifted.append(shiftedChar);
-            } else {
-                shifted.append(c);
-            }
-        }
-        return shifted.toString();
     }
 }

@@ -2,7 +2,6 @@ package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Web.Controlle
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,8 +13,11 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Web.Log
 @Controller
 public class LoginController {
 
-    @Autowired
-    private LoginService loginService;
+    private final LoginService loginService;
+
+    public LoginController(LoginService loginService) {
+        this.loginService = loginService;
+    }
 
     @GetMapping("/login")
     public String loginForm(HttpServletRequest request, HttpSession session) {
@@ -29,6 +31,7 @@ public class LoginController {
 
         return "login";
     }
+
     @PostMapping("/login")
     public String belepes(@RequestParam("username") String username,
                           @RequestParam("password") String password,

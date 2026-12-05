@@ -1,0 +1,67 @@
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Web;
+
+import org.springframework.stereotype.Service;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Filmek;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Vetitesek;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.VetitesekRepository;
+
+import java.time.LocalDate;
+import java.time.format.TextStyle;
+import java.util.*;
+import java.util.stream.Collectors;
+
+@Service
+public class MusorService {
+
+    private final VetitesekRepository vetitesekRepository;
+
+    public MusorService(VetitesekRepository vetitesekRepository) {
+        this.vetitesekRepository = vetitesekRepository;
+    }
+
+    public record NapElem(String nev, String datum, String aktiv) {}
+
+    public List<Vetitesek> getVetitesekByDatum(LocalDate celDatum) {
+        return vetitesekRepository.findAll().stream()
+                .filter(v -> v.getKezdes_idopont().toLocalDate().equals(celDatum))
+                .collect(Collectors.toList());
+    }
+
+    public Map<Filmek, List<Vetitesek>> csoportositFilmenkent(List<Vetitesek> vetitesek) {
+        return vetitesek.stream()
+                .collect(Collectors.groupingBy(Vetitesek::getFilmek_id));
+    }
+
+    public List<NapElem> getNapokLista(LocalDate celDatum) {
+        List<NapElem> napokLista = new ArrayList<>();
+        Locale magyarLocale = new Locale("hu", "HU");
+        LocalDate ma = LocalDate.now();
+        LocalDate aktualisDatum = ma;
+        int generaltDb = 0;
+
+        while (generaltDb < 7) {
+            String datumStr = aktualisDatum.toString();
+            String megjelenitettNev;
+
+            if (aktualisDatum.equals(ma)) {
+                megjelenitettNev = "Ma";
+            } else {
+                int endIndex = aktualisDatum.getDayOfWeek().getValue();
+                if (endIndex % 6 == 0 || endIndex == 4) {
+                    endIndex = 3;
+                } else {
+                    endIndex = 2;
+                }
+                String nev = aktualisDatum.getDayOfWeek().getDisplayName(TextStyle.FULL, magyarLocale);
+                megjelenitettNev = nev.substring(0, 1).toUpperCase() + nev.substring(1, endIndex);
+            }
+
+            String aktivStatusz = datumStr.equals(celDatum.toString()) ? "aktiv" : "";
+            napokLista.add(new NapElem(megjelenitettNev, datumStr, aktivStatusz));
+            generaltDb++;
+            aktualisDatum = aktualisDatum.plusDays(1);
+        }
+
+        return napokLista;
+    }
+}
