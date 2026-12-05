@@ -1,34 +1,38 @@
-package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service;
+package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Web;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Felhasznalok;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.FelhasznalokRepository;
 
-@Service
-public class RegisztracioService {
+import java.util.Optional;
 
-    private final FelhasznalokRepository userRepository;
+@Service
+public class LoginService {
 
     @Autowired
-    public RegisztracioService(FelhasznalokRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    private FelhasznalokRepository felhasznalokRepository;
 
-    public boolean registerUser(String username, String name, String password) {
-        if (userRepository.existsByregisztraltnev(username)) {
-            return false;
+    public Felhasznalok authenticate(String username, String rawPassword) {
+        Optional<Felhasznalok> userOpt = felhasznalokRepository.findById(username);
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        if (userOpt.isEmpty()) {
+            return null;
+        }
+        Felhasznalok user = userOpt.get();
+        String encryptedInput = shiftPassword(rawPassword);
+
+        if (encryptedInput.equals(user.getJelszo())) {
+            return user;
         }
 
-        Felhasznalok newUser = Felhasznalok.builder()
-                .regisztraltnev(username)
-                .nev(name)
-                .jelszo(shiftPassword(password))
-                .build();
-
-        userRepository.save(newUser);
-        return true;
+        return null;
     }
+
     private String shiftPassword(String password) {
         StringBuilder shifted = new StringBuilder();
         for (char c : password.toCharArray()) {

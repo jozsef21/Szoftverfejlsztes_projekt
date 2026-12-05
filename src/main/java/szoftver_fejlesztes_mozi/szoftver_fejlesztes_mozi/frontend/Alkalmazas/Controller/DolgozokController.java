@@ -59,17 +59,22 @@ public class DolgozokController {
         dialog.getDialogPane().setContent(racs);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
-        Optional<ButtonType> eredmeny = dialog.showAndWait();
-        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
+        Button okButton = (Button) dialog.getDialogPane().lookupButton(ButtonType.OK);
+        okButton.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
             String dolgozoNev = nev.getText().trim();
             String kivasztottMunkakor = beosztasCombo.getValue();
 
             if (dolgozoNev.isEmpty() || kivasztottMunkakor == null || kivasztottMunkakor.isEmpty()) {
                 new Alert(Alert.AlertType.WARNING, "Add meg a nevet és válassz munkakört!").showAndWait();
+                event.consume();
                 return;
             }
 
             dolgozokService.saveDolgozo(dolgozoNev, kivasztottMunkakor);
+        });
+
+        Optional<ButtonType> eredmeny = dialog.showAndWait();
+        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
             adatokBetolteseAdatbazisbol();
         }
     }

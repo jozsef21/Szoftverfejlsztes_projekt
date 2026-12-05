@@ -8,7 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.RegisztracioService;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Web.RegisztracioService;
 
 @Controller
 public class RegisztacioController {

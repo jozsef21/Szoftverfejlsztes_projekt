@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Felhasznalok;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.LoginService;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Web.LoginService;
 
 @Controller
 public class LoginController {

@@ -3,26 +3,21 @@ package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.frontend.Alkalmazas.Co
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
 import org.springframework.stereotype.Component;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Filmek;
-import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.FilmekRepository;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Alkalmazas.FilmekService;
 
+import java.time.Year;
 import java.util.List;
 import java.util.Optional;
 
 @Component
 public class FilmekController {
 
-    private final FilmekRepository filmekRepository;
+    private final FilmekService filmekService;
 
     @FXML private TableView<Filmek> tabla;
     @FXML private TableColumn<Filmek, String> cimOszlop;
@@ -32,8 +27,8 @@ public class FilmekController {
 
     private ObservableList<Filmek> filmekLista = FXCollections.observableArrayList();
 
-    public FilmekController(FilmekRepository filmekRepository) {
-        this.filmekRepository = filmekRepository;
+    public FilmekController(FilmekService filmekService) {
+        this.filmekService = filmekService;
     }
 
     @FXML
@@ -47,7 +42,7 @@ public class FilmekController {
     }
 
     private void adatokBetolteseAdatbazisbol() {
-        List<Filmek> adatok = filmekRepository.findAll();
+        List<Filmek> adatok = filmekService.getAllFilmek();
         filmekLista.setAll(adatok);
     }
 
@@ -75,39 +70,46 @@ public class FilmekController {
         dialog.getDialogPane().setContent(racs);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
-        Optional<ButtonType> eredmeny = dialog.showAndWait();
-        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
+        Button okButton = (Button) dialog.getDialogPane().lookupButton(ButtonType.OK);
+        okButton.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
             String filmCim = cim.getText().trim();
+            String rendezoSzoveg = rendezo.getText().trim();
+            String evSzoveg = ev.getText().trim();
+            String mufajSzoveg = mufaj.getText().trim();
 
-            if (filmCim.isEmpty() || rendezo.getText().trim().isEmpty()
-                    || ev.getText().trim().isEmpty() || mufaj.getText().trim().isEmpty()) {
+            if (filmCim.isEmpty() || rendezoSzoveg.isEmpty() || evSzoveg.isEmpty() || mufajSzoveg.isEmpty()) {
                 new Alert(Alert.AlertType.WARNING, "Töltsd ki az összes mezőt!").showAndWait();
+                event.consume();
                 return;
             }
+
             int evSzam;
             try {
-                evSzam = Integer.parseInt(ev.getText().trim());
+                evSzam = Integer.parseInt(evSzoveg);
             } catch (NumberFormatException e) {
                 new Alert(Alert.AlertType.WARNING, "A kiadás éve szám legyen!").showAndWait();
+                event.consume();
                 return;
             }
-            if (filmekRepository.existsById(filmCim)) {
+
+            if (!filmekService.isYearValid(evSzam)) {
+                int maxYear = java.time.Year.now().getValue() + 5;
+                new Alert(Alert.AlertType.WARNING, "Kérlek, adj meg egy valós évszámot 1900 és " + maxYear + " között!").showAndWait();
+                event.consume();
+                return;
+            }
+
+            if (filmekService.existsByCim(filmCim)) {
                 new Alert(Alert.AlertType.WARNING, "Ilyen című film már létezik!").showAndWait();
+                event.consume();
                 return;
             }
 
-            String formatumCim = filmCim.replace(" ", "_");
-            String generatedPlakatPath = "/images/plakat/" + formatumCim + ".jpg";
+            filmekService.saveFilm(filmCim, rendezoSzoveg, evSzam, mufajSzoveg);
+        });
 
-            Filmek uj = Filmek.builder()
-                    .cim(filmCim)
-                    .rendezo(rendezo.getText().trim())
-                    .kiadas_ev(evSzam)
-                    .mufaj(mufaj.getText().trim())
-                    .plakat(generatedPlakatPath)
-                    .build();
-
-            filmekRepository.save(uj);
+        Optional<ButtonType> eredmeny = dialog.showAndWait();
+        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
             adatokBetolteseAdatbazisbol();
         }
     }
@@ -120,7 +122,7 @@ public class FilmekController {
             return;
         }
         try {
-            filmekRepository.delete(kivalasztott);
+            filmekService.deleteFilm(kivalasztott);
         } catch (Exception e) {
             new Alert(Alert.AlertType.ERROR,
                     "A film nem törölhető, mert tartozik hozzá vetítés!").showAndWait();
