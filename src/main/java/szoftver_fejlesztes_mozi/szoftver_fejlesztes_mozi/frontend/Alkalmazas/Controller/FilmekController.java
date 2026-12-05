@@ -53,7 +53,14 @@ public class FilmekController {
         TextField rendezo = new TextField();
         rendezo.setPromptText("Rendező(k)");
         TextField ev = new TextField();
-        ev.setPromptText("Kiadás éve");
+        ev.setPromptText("Kiadás éve (pl. 2024)");
+        ev.setTextFormatter(new TextFormatter<>(change -> {
+            String ujszoveg = change.getControlNewText();
+            if (ujszoveg.matches("\\d{0,4}")) {
+                return change;
+            }
+            return null;
+        }));
         TextField mufaj = new TextField();
         mufaj.setPromptText("Műfaj(ok)");
 
@@ -93,7 +100,7 @@ public class FilmekController {
             }
 
             if (!filmekService.isYearValid(evSzam)) {
-                int maxYear = java.time.Year.now().getValue() + 5;
+                int maxYear = java.time.Year.now().getValue();
                 new Alert(Alert.AlertType.WARNING, "Kérlek, adj meg egy valós évszámot 1900 és " + maxYear + " között!").showAndWait();
                 event.consume();
                 return;
