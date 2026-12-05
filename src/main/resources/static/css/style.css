@@ -705,13 +705,13 @@ button[type="submit"].login_submit {
 }
 
 #reg_err {
-    color: #ff4d4d;
+    color: var(--color-error-deep); /* #ff4d4d old coloring */
     margin-bottom: 15px;
     font-weight: bold;
 }
 
 #reg_success {
-    color: #43e898;
+    color: var(--color-ok);
     margin-bottom: 15px;
     font-weight: bold;
 }
