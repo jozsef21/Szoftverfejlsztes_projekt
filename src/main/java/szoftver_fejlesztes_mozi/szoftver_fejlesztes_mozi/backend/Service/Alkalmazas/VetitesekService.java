@@ -55,13 +55,10 @@ public class VetitesekService {
         String teljesIdopontStr = datum.toString() + "T" + ido;
         LocalDateTime parsedDateTime = LocalDateTime.parse(teljesIdopontStr);
 
-        int alapAr = (terem.getNev() != null && terem.getNev().toLowerCase().contains("vip")) ? 5000 : 3000;
-
         Vetitesek uj = Vetitesek.builder()
                 .filmek_id(filmEntity)
                 .terem_id(terem)
                 .Kezdes_idopont(parsedDateTime)
-                .alapar(alapAr)
                 .build();
 
         vetitesekRepository.save(uj);

@@ -4,7 +4,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.http.converter.StringHttpMessageConverter;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.*;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.*;
 
@@ -137,11 +136,13 @@ public class CsvDataInitializer {
                         while ((line = reader.readLine()) != null) {
                             if (firstLine) { firstLine = false; continue; }
                             String[] p = line.split(",");
-                            if (p.length >= 3) {
+                            // Itt már az alapadatot is olvassuk (4. oszlop: alapar)
+                            if (p.length >= 4) {
                                 termek.add(Termek.builder()
                                         .nev(p[0].trim())
                                         .sorok_szama(Integer.parseInt(p[1].trim()))
                                         .oszlopk_szama(Integer.parseInt(p[2].trim()))
+                                        .alapar(Integer.parseInt(p[3].trim()))
                                         .build());
                             }
                         }
@@ -160,7 +161,8 @@ public class CsvDataInitializer {
                     while ((line = reader.readLine()) != null) {
                         if (firstLine) { firstLine = false; continue; }
                         String[] p = line.split(";");
-                        if (p.length >= 4) {
+                        // Itt már nincs szükség az árra, mert a teremben van
+                        if (p.length >= 3) {
                             Filmek film = filmRepo.findById(p[0].trim()).orElse(null);
                             Termek terem = teremRepo.findById(Integer.parseInt(p[1].trim())).orElse(null);
 
@@ -169,7 +171,6 @@ public class CsvDataInitializer {
                                         .filmek_id(film)
                                         .terem_id(terem)
                                         .Kezdes_idopont(LocalDateTime.parse(p[2].trim()))
-                                        .alapar(Integer.parseInt(p[3].trim()))
                                         .build());
                             }
                         }

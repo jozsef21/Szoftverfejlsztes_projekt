@@ -19,4 +19,5 @@ public class Termek {
     private String nev;
     private Integer sorok_szama;
     private Integer oszlopk_szama;
+    private Integer alapar;
 }

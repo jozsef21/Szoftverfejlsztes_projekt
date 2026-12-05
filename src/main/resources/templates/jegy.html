@@ -4,331 +4,332 @@
 <head th:replace="~{fragments :: common-head('Absolute Cinema')}"></head>
 
 <body class="centered_body">
-    <div class="fo">
-        <!-- header rész injektálása -->
-        <div th:replace="~{/fragments :: common-header}"></div>
-        <div class="back_ticketpage" onclick="handleMusor()">Vissza</div>
-        <div class="ket_oszlop">
-            <div class="filmkep">
-                <img th:src="@{${film.plakat}}" alt="Film plakát" style="width: 100%; height: 100%; object-fit: cover;" />
-            </div>
-            <div>
-                <h3 class="cim" th:text="${film.cim}">Cim</h3>
-                <h4 th:text="${film.mufaj}">mufaj</h4>
-                <h4 th:text="${film.rendezo}">rendezo</h4>
-                <h4 th:text="${film.kiadas_ev}">kiadas</h4>
-            </div>
+<div class="fo">
+    <!-- header rész injektálása -->
+    <div th:replace="~{/fragments :: common-header}"></div>
+    <div class="back_ticketpage" onclick="handleMusor()">Vissza</div>
+    <div class="ket_oszlop">
+        <div class="filmkep">
+            <img th:src="@{${film.plakat}}" alt="Film plakát" style="width: 100%; height: 100%; object-fit: cover;" />
         </div>
-        <form class="jegy_form" method="post">
-            <div class="center">
-                <span class="teremtext" th:text="${vetites.terem_id.nev}"></span>
-                <div class="terem">
-                    <div class="sor oszlop-fejlec-sor">
-                        <span class="sor-szam-ures"></span>
-                        <div class="szek-kontener">
-                            <span class="oszlop-szam" th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}" th:text="${oszlopNum}"></span>
-                        </div>
-                        <span class="sor-szam-ures"></span>
-                    </div>
-                    <div class="szek-sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
-                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1} + '.sor'"></span>
-                        <div class="szek-kontener">
-                            <div class="szek"
-                                 th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
-                                 th:attr="data-sor=${vetites.terem_id.sorok_szama - sorNum + 1}, data-oszlop=${oszlopNum}"
-                                 onclick="szekKattintas(this)">
-                            </div>
-                        </div>
-                        <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}+ '.sor'"></span>
-                    </div>
-
-                    <div class="vaszon">Vászon</div>
-                </div>
-                <div class="sor">
-                    <div class="szek_magyarazat"></div>
-                    <p> - szabad hely</p>
-                    <div class="szek_magyarazat" id="taken"></div>
-                    <p> - foglalt hely</p>
-                    <div class="szek_magyarazat" id="selected"></div>
-                    <p> - ön által választott hely</p>
-                </div>
-                <div id="hibaUzenetszek"></div>
-                <label class="big_label">jegyek darabszáma: <span id="jegyDarab">0</span></label>
-
-                <label class="big_label">kijelölt helyek:</label>
-                <div class="kijelolt_helyek" id="kijeloltHelyekLista"></div>
-
-                <div id="hibaUzenetked"></div>
-                <label class="big_label">kedvezmény:</label>
-                <div class="kedvezmeny_lista">
-                    <div class="kedvezmeny_sor">
-                        <div class="kedvezmeny">Diák</div>
-                        <div class="kedvezmeny_box" id="diakBox">0</div>
-                        <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('diak', 1)">+</button>
-                        <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('diak', -1)">-</button>
-                    </div>
-
-                    <div class="kedvezmeny_sor">
-                        <div class="kedvezmeny">Nyugdíjas</div>
-                        <div class="kedvezmeny_box" id="nyugdijasBox">0</div>
-                        <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('nyugdijas', 1)">+</button>
-                        <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('nyugdijas', -1)">-</button>
-                    </div>
-
-                    <div class="kedvezmeny_sor">
-                        <div class="kedvezmeny">Gyerek</div>
-                        <div class="kedvezmeny_box" id="gyerekBox">0</div>
-                        <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('gyerek', 1)">+</button>
-                        <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('gyerek', -1)">-</button>
-                    </div>
-                </div>
-                <div id="kedvezmenyInfoUzenet"></div>
-                <div id="hibaUzenetfog"></div>
-                <div class="fizetendo_kontener" style="margin: 15px 0; font-size: 20px; font-weight: bold; color: #43e898;">
-                    Fizetendő összesen: <span id="fizetendoOsszeg">0</span> Ft
-                </div>
-                <form class="jegy_form">
-                    <button type="submit" th:href="@{/jegy(vetitesId=${vetites.id})}" class="button_right">Helyfoglalás</button>
-                </form>
-            </div>
-        </form>
+        <div>
+            <h3 class="cim" th:text="${film.cim}">Cim</h3>
+            <h4 th:text="${film.mufaj}">mufaj</h4>
+            <h4 th:text="${film.rendezo}">rendezo</h4>
+            <h4 th:text="${film.kiadas_ev}">kiadas</h4>
+        </div>
     </div>
-    <script th:inline="javascript">
-        const foglaltHelyek = /*[[${foglaltHelyek}]]*/ [];
+    <form class="jegy_form" method="post">
+        <div class="center">
+            <span class="teremtext" th:text="${vetites.terem_id.nev}"></span>
+            <div class="terem">
+                <div class="sor oszlop-fejlec-sor">
+                    <span class="sor-szam-ures"></span>
+                    <div class="szek-kontener">
+                        <span class="oszlop-szam" th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}" th:text="${oszlopNum}"></span>
+                    </div>
+                    <span class="sor-szam-ures"></span>
+                </div>
+                <div class="szek-sor" th:each="sorNum : ${#numbers.sequence(1, vetites.terem_id.sorok_szama)}">
+                    <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1} + '.sor'"></span>
+                    <div class="szek-kontener">
+                        <div class="szek"
+                             th:each="oszlopNum : ${#numbers.sequence(1, vetites.terem_id.oszlopk_szama)}"
+                             th:attr="data-sor=${vetites.terem_id.sorok_szama - sorNum + 1}, data-oszlop=${oszlopNum}"
+                             onclick="szekKattintas(this)">
+                        </div>
+                    </div>
+                    <span class="sor-szam" th:text="${vetites.terem_id.sorok_szama - sorNum + 1}+ '.sor'"></span>
+                </div>
 
-        const alapAr = /*[[${vetites.alapar}]]*/ 2000;
+                <div class="vaszon">Vászon</div>
+            </div>
+            <div class="sor">
+                <div class="szek_magyarazat"></div>
+                <p> - szabad hely</p>
+                <div class="szek_magyarazat" id="taken"></div>
+                <p> - foglalt hely</p>
+                <div class="szek_magyarazat" id="selected"></div>
+                <p> - ön által választott hely</p>
+            </div>
+            <div id="hibaUzenetszek"></div>
+            <label class="big_label">jegyek darabszáma: <span id="jegyDarab">0</span></label>
 
-        const kedvezmenySzazalekok = {
-            diak: /*[[${diakKedvezmenySzazalek}]]*/ 20,
-            nyugdijas: /*[[${nyugdijasKedvezmenySzazalek}]]*/ 30,
-            gyerek: /*[[${gyerekKedvezmenySzazalek}]]*/ 50
-        };
+            <label class="big_label">kijelölt helyek:</label>
+            <div class="kijelolt_helyek" id="kijeloltHelyekLista"></div>
 
-        let kivalasztottHelyek = [];
+            <div id="hibaUzenetked"></div>
+            <label class="big_label">kedvezmény:</label>
+            <div class="kedvezmeny_lista">
+                <div class="kedvezmeny_sor">
+                    <div class="kedvezmeny">Diák</div>
+                    <div class="kedvezmeny_box" id="diakBox">0</div>
+                    <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('diak', 1)">+</button>
+                    <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('diak', -1)">-</button>
+                </div>
 
-        let kedvezmenyek = {
-            diak: 0,
-            nyugdijas: 0,
-            gyerek: 0
-        };
+                <div class="kedvezmeny_sor">
+                    <div class="kedvezmeny">Nyugdíjas</div>
+                    <div class="kedvezmeny_box" id="nyugdijasBox">0</div>
+                    <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('nyugdijas', 1)">+</button>
+                    <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('nyugdijas', -1)">-</button>
+                </div>
 
-        document.addEventListener("DOMContentLoaded", function() {
-            const szekElemek = document.querySelectorAll('.szek');
-            szekElemek.forEach(element => {
-                const sor = parseInt(element.getAttribute('data-sor'));
-                const oszlop = parseInt(element.getAttribute('data-oszlop'));
+                <div class="kedvezmeny_sor">
+                    <div class="kedvezmeny">Gyerek</div>
+                    <div class="kedvezmeny_box" id="gyerekBox">0</div>
+                    <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('gyerek', 1)">+</button>
+                    <button type="button" class="kedvezmeny_button" onclick="kedvezmenyModosit('gyerek', -1)">-</button>
+                </div>
+            </div>
+            <div id="kedvezmenyInfoUzenet"></div>
+            <div id="hibaUzenetfog"></div>
+            <div class="fizetendo_kontener" style="margin: 15px 0; font-size: 20px; font-weight: bold; color: #43e898;">
+                Fizetendő összesen: <span id="fizetendoOsszeg">0</span> Ft
+            </div>
+            <form class="jegy_form">
+                <button type="submit" th:href="@{/jegy(vetitesId=${vetites.id})}" class="button_right">Helyfoglalás</button>
+            </form>
+        </div>
+    </form>
+</div>
+<script th:inline="javascript">
+    const foglaltHelyek = /*[[${foglaltHelyek}]]*/ [];
 
-                const isFoglalt = foglaltHelyek.some(h => h.sor === sor && h.oszlop === oszlop);
+    // Itt frissítve a terem alapárára:
+    const alapAr = /*[[${vetites.terem_id.alapar}]]*/ 3000;
 
-                if (isFoglalt) {
-                    element.classList.add('foglalt');
-                    element.style.backgroundColor = '#de7257';
-                    element.style.cursor = 'not-allowed';
-                    element.removeAttribute('onclick');
-                }
-            });
+    const kedvezmenySzazalekok = {
+        diak: /*[[${diakKedvezmenySzazalek}]]*/ 20,
+        nyugdijas: /*[[${nyugdijasKedvezmenySzazalek}]]*/ 30,
+        gyerek: /*[[${gyerekKedvezmenySzazalek}]]*/ 50
+    };
+
+    let kivalasztottHelyek = [];
+
+    let kedvezmenyek = {
+        diak: 0,
+        nyugdijas: 0,
+        gyerek: 0
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const szekElemek = document.querySelectorAll('.szek');
+        szekElemek.forEach(element => {
+            const sor = parseInt(element.getAttribute('data-sor'));
+            const oszlop = parseInt(element.getAttribute('data-oszlop'));
+
+            const isFoglalt = foglaltHelyek.some(h => h.sor === sor && h.oszlop === oszlop);
+
+            if (isFoglalt) {
+                element.classList.add('foglalt');
+                element.style.backgroundColor = '#de7257';
+                element.style.cursor = 'not-allowed';
+                element.removeAttribute('onclick');
+            }
         });
+    });
 
-        function szekKattintas(element) {
-            if (element.classList.contains('foglalt')) {
+    function szekKattintas(element) {
+        if (element.classList.contains('foglalt')) {
+            return;
+        }
+
+        const sor = parseInt(element.getAttribute('data-sor'));
+        const oszlop = parseInt(element.getAttribute('data-oszlop'));
+        const hibaDiv = document.getElementById('hibaUzenetszek');
+
+        const index = kivalasztottHelyek.findIndex(h => h.sor === sor && h.oszlop === oszlop);
+
+        if (index > -1) {
+            kivalasztottHelyek.splice(index, 1);
+            element.classList.remove('selected');
+            element.style.backgroundColor = '';
+
+            ellenorizKedvezmenyLimit();
+            if(hibaDiv) hibaDiv.textContent = '';
+        } else {
+            const osszesSzekDb = document.querySelectorAll('.szek:not(.foglalt)').length;
+            const maxMegengedett = Math.ceil(document.querySelectorAll('.szek').length * 0.10);
+
+            if (kivalasztottHelyek.length >= maxMegengedett) {
+                if(hibaDiv) {
+                    hibaDiv.textContent = `Legfeljebb ${maxMegengedett} db jegyet választhatsz ki egyszerre!`;
+                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
                 return;
             }
 
-            const sor = parseInt(element.getAttribute('data-sor'));
-            const oszlop = parseInt(element.getAttribute('data-oszlop'));
-            const hibaDiv = document.getElementById('hibaUzenetszek');
-
-            const index = kivalasztottHelyek.findIndex(h => h.sor === sor && h.oszlop === oszlop);
-
-            if (index > -1) {
-                kivalasztottHelyek.splice(index, 1);
-                element.classList.remove('selected');
-                element.style.backgroundColor = '';
-
-                ellenorizKedvezmenyLimit();
-                if(hibaDiv) hibaDiv.textContent = '';
-            } else {
-                const osszesSzekDb = document.querySelectorAll('.szek:not(.foglalt)').length;
-                const maxMegengedett = Math.ceil(document.querySelectorAll('.szek').length * 0.10);
-
-                if (kivalasztottHelyek.length >= maxMegengedett) {
-                    if(hibaDiv) {
-                        hibaDiv.textContent = `Legfeljebb ${maxMegengedett} db jegyet választhatsz ki egyszerre!`;
-                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                    return;
-                }
-
-                if(hibaDiv) hibaDiv.textContent = '';
-                kivalasztottHelyek.push({ sor: sor, oszlop: oszlop });
-                element.classList.add('selected');
-                element.style.backgroundColor = '#43e898';
-            }
-
-            frissitUI();
+            if(hibaDiv) hibaDiv.textContent = '';
+            kivalasztottHelyek.push({ sor: sor, oszlop: oszlop });
+            element.classList.add('selected');
+            element.style.backgroundColor = '#43e898';
         }
 
-        function kedvezmenyModosit(tipus, irany) {
-            const hibaDiv = document.getElementById('hibaUzenetked');
-            const osszesJegy = kivalasztottHelyek.length;
-            const osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
+        frissitUI();
+    }
 
-            if (irany === 1) {
-                if (osszesKedvezmeny >= osszesJegy) {
-                    if(hibaDiv) {
-                        hibaDiv.textContent = "A kedvezmények összege nem haladhatja meg a kiválasztott jegyek darabszámát!";
-                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                    return;
+    function kedvezmenyModosit(tipus, irany) {
+        const hibaDiv = document.getElementById('hibaUzenetked');
+        const osszesJegy = kivalasztottHelyek.length;
+        const osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
+
+        if (irany === 1) {
+            if (osszesKedvezmeny >= osszesJegy) {
+                if(hibaDiv) {
+                    hibaDiv.textContent = "A kedvezmények összege nem haladhatja meg a kiválasztott jegyek darabszámát!";
+                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-                kedvezmenyek[tipus]++;
-            } else if (irany === -1) {
-                if (kedvezmenyek[tipus] > 0) {
-                    kedvezmenyek[tipus]--;
-                    if(hibaDiv) hibaDiv.textContent = "";
-                }
+                return;
             }
-
-            frissitUI();
-        }
-
-        function ellenorizKedvezmenyLimit() {
-            let osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
-            const osszesJegy = kivalasztottHelyek.length;
-
-            while (osszesKedvezmeny > osszesJegy) {
-                if (kedvezmenyek.gyerek > 0) kedvezmenyek.gyerek--;
-                else if (kedvezmenyek.nyugdijas > 0) kedvezmenyek.nyugdijas--;
-                else if (kedvezmenyek.diak > 0) kedvezmenyek.diak--;
-
-                osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
+            kedvezmenyek[tipus]++;
+        } else if (irany === -1) {
+            if (kedvezmenyek[tipus] > 0) {
+                kedvezmenyek[tipus]--;
+                if(hibaDiv) hibaDiv.textContent = "";
             }
         }
 
-        function frissitUI() {
-            const jegyDbSpan = document.getElementById('jegyDarab');
-            if(jegyDbSpan) jegyDbSpan.textContent = kivalasztottHelyek.length;
+        frissitUI();
+    }
 
-            const listaContainer = document.getElementById('kijeloltHelyekLista');
-            if(listaContainer) {
-                listaContainer.innerHTML = '';
-                kivalasztottHelyek.forEach(hely => {
-                    const p = document.createElement('p');
-                    p.textContent = `${hely.sor}. sor, ${hely.oszlop}. szék`;
-                    listaContainer.appendChild(p);
-                });
-            }
+    function ellenorizKedvezmenyLimit() {
+        let osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
+        const osszesJegy = kivalasztottHelyek.length;
 
-            const diakBox = document.getElementById('diakBox');
-            const nyugdijasBox = document.getElementById('nyugdijasBox');
-            const gyerekBox = document.getElementById('gyerekBox');
+        while (osszesKedvezmeny > osszesJegy) {
+            if (kedvezmenyek.gyerek > 0) kedvezmenyek.gyerek--;
+            else if (kedvezmenyek.nyugdijas > 0) kedvezmenyek.nyugdijas--;
+            else if (kedvezmenyek.diak > 0) kedvezmenyek.diak--;
 
-            if(diakBox) diakBox.textContent = kedvezmenyek.diak;
-            if(nyugdijasBox) nyugdijasBox.textContent = kedvezmenyek.nyugdijas;
-            if(gyerekBox) gyerekBox.textContent = kedvezmenyek.gyerek;
-
-            const infoDiv = document.getElementById('kedvezmenyInfoUzenet');
-            const osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
-
-            const diakAr = alapAr * (1 - kedvezmenySzazalekok.diak / 100);
-            const nyugdijasAr = alapAr * (1 - kedvezmenySzazalekok.nyugdijas / 100);
-            const gyerekAr = alapAr * (1 - kedvezmenySzazalekok.gyerek / 100);
-
-            const normalJegyekSzama = kivalasztottHelyek.length - osszesKedvezmeny;
-
-            let teljesAr = (normalJegyekSzama * alapAr) +
-                (kedvezmenyek.diak * diakAr) +
-                (kedvezmenyek.nyugdijas * nyugdijasAr) +
-                (kedvezmenyek.gyerek * gyerekAr);
-
-            const fizetendoSpan = document.getElementById('fizetendoOsszeg');
-            if(fizetendoSpan) {
-                fizetendoSpan.textContent = Math.round(teljesAr);
-            }
-
-            if (infoDiv) {
-                if (osszesKedvezmeny > 0) {
-                    infoDiv.textContent = "Fontos: A kedvezményre jogosító okmányokat (pl. diákigazolvány, igazolvány) hozza magával!";
-                } else {
-                    infoDiv.textContent = "";
-                }
-            }
+            osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
         }
+    }
 
-        const jegyForm = document.querySelector('.jegy_form');
-        if (jegyForm) {
-            jegyForm.addEventListener('submit', async function(e) {
-                e.preventDefault();
-                const hibaDiv = document.getElementById('hibaUzenetfog');
+    function frissitUI() {
+        const jegyDbSpan = document.getElementById('jegyDarab');
+        if(jegyDbSpan) jegyDbSpan.textContent = kivalasztottHelyek.length;
 
-                if (kivalasztottHelyek.length === 0) {
-                    if(hibaDiv) {
-                        hibaDiv.textContent = "Kérlek válassz ki legalább egy helyet!";
-                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                    return;
-                }
-                const adat = {
-                    vetitesId: /*[[${vetites.id}]]*/ 1,
-                    helyek: kivalasztottHelyek,
-                    diakDb: kedvezmenyek.diak,
-                    nyugdijasDb: kedvezmenyek.nyugdijas,
-                    gyerekDb: kedvezmenyek.gyerek
-                };
-
-                try {
-                    const response = await fetch('/api/foglalas', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(adat)
-                    });
-
-                    if (response.status === 401) {
-                        if(hibaDiv) {
-                            hibaDiv.style.color = "#de7257";
-                            hibaDiv.textContent = "Helyfoglaláshoz bejelentkezés szükséges!";
-                            hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                        setTimeout(() => {
-                            window.location.href = '/login';
-                        }, 3000);
-                        return;
-                    }
-
-                    if (response.ok) {
-                        const eredmeny = await response.json();
-                        if(hibaDiv) {
-                            hibaDiv.style.color = "#43e898";
-                            hibaDiv.textContent = eredmeny.message || "A helyfoglalás sikeresen megtörtént!";
-                            hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                        setTimeout(() => {
-                            window.location.href = '/musor';
-                        }, 2000);
-                    } else {
-                        const hiba = await response.json();
-                        if(hibaDiv) {
-                            hibaDiv.style.color = "#de7257";
-                            hibaDiv.textContent = hiba.error || "Hiba történt a foglalás során.";
-                            hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-                    }
-
-                } catch (error) {
-                    console.error('Hiba:', error);
-                    if(hibaDiv) {
-                        hibaDiv.style.color = "#de7257";
-                        hibaDiv.textContent = "Kommunikációs hiba a szerverrel.";
-                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                }
+        const listaContainer = document.getElementById('kijeloltHelyekLista');
+        if(listaContainer) {
+            listaContainer.innerHTML = '';
+            kivalasztottHelyek.forEach(hely => {
+                const p = document.createElement('p');
+                p.textContent = `${hely.sor}. sor, ${hely.oszlop}. szék`;
+                listaContainer.appendChild(p);
             });
         }
-        function handleMusor() {
-            window.location.href = "musor";
+
+        const diakBox = document.getElementById('diakBox');
+        const nyugdijasBox = document.getElementById('nyugdijasBox');
+        const gyerekBox = document.getElementById('gyerekBox');
+
+        if(diakBox) diakBox.textContent = kedvezmenyek.diak;
+        if(nyugdijasBox) nyugdijasBox.textContent = kedvezmenyek.nyugdijas;
+        if(gyerekBox) gyerekBox.textContent = kedvezmenyek.gyerek;
+
+        const infoDiv = document.getElementById('kedvezmenyInfoUzenet');
+        const osszesKedvezmeny = kedvezmenyek.diak + kedvezmenyek.nyugdijas + kedvezmenyek.gyerek;
+
+        const diakAr = alapAr * (1 - kedvezmenySzazalekok.diak / 100);
+        const nyugdijasAr = alapAr * (1 - kedvezmenySzazalekok.nyugdijas / 100);
+        const gyerekAr = alapAr * (1 - kedvezmenySzazalekok.gyerek / 100);
+
+        const normalJegyekSzama = kivalasztottHelyek.length - osszesKedvezmeny;
+
+        let teljesAr = (normalJegyekSzama * alapAr) +
+            (kedvezmenyek.diak * diakAr) +
+            (kedvezmenyek.nyugdijas * nyugdijasAr) +
+            (kedvezmenyek.gyerek * gyerekAr);
+
+        const fizetendoSpan = document.getElementById('fizetendoOsszeg');
+        if(fizetendoSpan) {
+            fizetendoSpan.textContent = Math.round(teljesAr);
         }
-    </script>
+
+        if (infoDiv) {
+            if (osszesKedvezmeny > 0) {
+                infoDiv.textContent = "Fontos: A kedvezményre jogosító okmányokat (pl. diákigazolvány, igazolvány) hozza magával!";
+            } else {
+                infoDiv.textContent = "";
+            }
+        }
+    }
+
+    const jegyForm = document.querySelector('.jegy_form');
+    if (jegyForm) {
+        jegyForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const hibaDiv = document.getElementById('hibaUzenetfog');
+
+            if (kivalasztottHelyek.length === 0) {
+                if(hibaDiv) {
+                    hibaDiv.textContent = "Kérlek válassz ki legalább egy helyet!";
+                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+            const adat = {
+                vetitesId: /*[[${vetites.id}]]*/ 1,
+                helyek: kivalasztottHelyek,
+                diakDb: kedvezmenyek.diak,
+                nyugdijasDb: kedvezmenyek.nyugdijas,
+                gyerekDb: kedvezmenyek.gyerek
+            };
+
+            try {
+                const response = await fetch('/api/foglalas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(adat)
+                });
+
+                if (response.status === 401) {
+                    if(hibaDiv) {
+                        hibaDiv.style.color = "#de7257";
+                        hibaDiv.textContent = "Helyfoglaláshoz bejelentkezés szükséges!";
+                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 3000);
+                    return;
+                }
+
+                if (response.ok) {
+                    const eredmeny = await response.json();
+                    if(hibaDiv) {
+                        hibaDiv.style.color = "#43e898";
+                        hibaDiv.textContent = eredmeny.message || "A helyfoglalás sikeresen megtörtént!";
+                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    setTimeout(() => {
+                        window.location.href = '/musor';
+                    }, 2000);
+                } else {
+                    const hiba = await response.json();
+                    if(hibaDiv) {
+                        hibaDiv.style.color = "#de7257";
+                        hibaDiv.textContent = hiba.error || "Hiba történt a foglalás során.";
+                        hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+
+            } catch (error) {
+                console.error('Hiba:', error);
+                if(hibaDiv) {
+                    hibaDiv.style.color = "#de7257";
+                    hibaDiv.textContent = "Kommunikációs hiba a szerverrel.";
+                    hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    }
+    function handleMusor() {
+        window.location.href = "musor";
+    }
+</script>
 </body>
 </html>

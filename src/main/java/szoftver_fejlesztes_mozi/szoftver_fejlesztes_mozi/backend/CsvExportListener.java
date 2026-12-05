@@ -1,7 +1,6 @@
 package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend;
 
 import jakarta.annotation.PreDestroy;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.*;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.*;
@@ -10,25 +9,34 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 
 @Component
 public class CsvExportListener {
 
-    @Autowired
-    private DolgozokRepository dolgRepo;
-    @Autowired
-    private FelhasznalokRepository felhRepo;
-    @Autowired
-    private KedvezmenyekRepository kedvRepo;
-    @Autowired
-    private FilmekRepository filmRepo;
-    @Autowired
-    private TermekRepository teremRepo;
-    @Autowired
-    private VetitesekRepository vetitesRepo;
-    @Autowired
-    private JegyekRepository jegyRepo;
+    private final DolgozokRepository dolgRepo;
+    private final FelhasznalokRepository felhRepo;
+    private final KedvezmenyekRepository kedvRepo;
+    private final FilmekRepository filmRepo;
+    private final TermekRepository teremRepo;
+    private final VetitesekRepository vetitesRepo;
+    private final JegyekRepository jegyRepo;
+
+    // Modern konstruktoros injektálás (@Autowired nem szükséges egynél több konstruktornál)
+    public CsvExportListener(DolgozokRepository dolgRepo,
+                             FelhasznalokRepository felhRepo,
+                             KedvezmenyekRepository kedvRepo,
+                             FilmekRepository filmRepo,
+                             TermekRepository teremRepo,
+                             VetitesekRepository vetitesRepo,
+                             JegyekRepository jegyRepo) {
+        this.dolgRepo = dolgRepo;
+        this.felhRepo = felhRepo;
+        this.kedvRepo = kedvRepo;
+        this.filmRepo = filmRepo;
+        this.teremRepo = teremRepo;
+        this.vetitesRepo = vetitesRepo;
+        this.jegyRepo = jegyRepo;
+    }
 
     @PreDestroy
     public void saveAllToCsvOnShutdown() {
@@ -83,26 +91,26 @@ public class CsvExportListener {
             System.out.println("Hiba Filmek mentésekor: " + e.getMessage());
         }
 
-        // 5. Termek mentése (vessző elválasztás)
+        // 5. Termek mentése (vessző elválasztás - bekerült az alapar)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Termek.csv", StandardCharsets.UTF_8))) {
-            writer.write("nev,sorok_szama,oszlopk_szama");
+            writer.write("nev,sorok_szama,oszlopk_szama,alapar");
             writer.newLine();
             for (Termek t : teremRepo.findAll()) {
-                writer.write(t.getNev() + "," + t.getSorok_szama() + "," + t.getOszlopk_szama());
+                writer.write(t.getNev() + "," + t.getSorok_szama() + "," + t.getOszlopk_szama() + "," + t.getAlapar());
                 writer.newLine();
             }
         } catch (IOException e) {
             System.out.println("Hiba Termek mentésekor: " + e.getMessage());
         }
 
-        // 6. Vetítések mentése (pontosvessző elválasztás)
+        // 6. Vetítések mentése (pontosvessző elválasztás - kikerült az alapar)
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(basePath + "Vetitesek.csv", StandardCharsets.UTF_8))) {
-            writer.write("film_cim;terem_id;kezdes_idopont;alapar");
+            writer.write("film_cim;terem_id;kezdes_idopont");
             writer.newLine();
             for (Vetitesek v : vetitesRepo.findAll()) {
                 String filmCim = v.getFilmek_id() != null ? v.getFilmek_id().getCim() : "";
                 Integer teremId = v.getTerem_id() != null ? v.getTerem_id().getID() : null;
-                writer.write(filmCim + ";" + teremId + ";" + v.getKezdes_idopont() + ";" + v.getAlapar());
+                writer.write(filmCim + ";" + teremId + ";" + v.getKezdes_idopont());
                 writer.newLine();
             }
         } catch (IOException e) {

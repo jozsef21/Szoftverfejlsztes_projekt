@@ -1,4 +1,4 @@
-nev,sorok_szama,oszlopk_szama
-Nagyterem,8,10
-Kisterem,6,8
-VIP terem,4,6
+nev,sorok_szama,oszlopk_szama,alapar
+Nagyterem,8,10,3000
+Kisterem,6,8,3000
+VIP terem,4,6,5000

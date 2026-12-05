@@ -7,7 +7,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Entity
 @Data
@@ -25,5 +24,4 @@ public class Vetitesek {
     @JoinColumn(name = "termek_id")
     private Termek terem_id;
     private LocalDateTime Kezdes_idopont;
-    private Integer alapar;
 }
