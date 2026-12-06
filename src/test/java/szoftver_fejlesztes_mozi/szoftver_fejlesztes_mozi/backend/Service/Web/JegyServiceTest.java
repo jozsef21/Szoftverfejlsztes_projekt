@@ -174,4 +174,85 @@ class JegyServiceTest {
         assertEquals(1600, savedJegyek.get(2).getVeglegesAr());
         assertEquals(2000, savedJegyek.get(3).getVeglegesAr());
     }
+    @Test
+    void testHelyfoglalasMenteseOnlyNyugdijasAndGyerek() {
+        Integer vetitesId = 1;
+        Termek terem = Termek.builder().alapar(3000).build();
+        Vetitesek vetites = Vetitesek.builder().terem_id(terem).build();
+
+        when(vetitesekRepository.findById(vetitesId)).thenReturn(Optional.of(vetites));
+
+        Kedvezmenyek nyugdijas = Kedvezmenyek.builder().szazalek(30).build();
+        Kedvezmenyek gyerek = Kedvezmenyek.builder().szazalek(50).build();
+
+        // Mind a 4-et be kell stubbolni a szigorú mockito ellenőrzés miatt!
+        when(kedvezmenyekRepository.findById("Diák")).thenReturn(Optional.empty());
+        when(kedvezmenyekRepository.findById("Nyugdíjas")).thenReturn(Optional.of(nyugdijas));
+        when(kedvezmenyekRepository.findById("Gyerek")).thenReturn(Optional.of(gyerek));
+        when(kedvezmenyekRepository.findById("Nincs")).thenReturn(Optional.empty());
+
+        HelyfoglalasRequest.HelyDto hely1 = new HelyfoglalasRequest.HelyDto();
+        hely1.setSor(1);
+        hely1.setOszlop(1);
+
+        HelyfoglalasRequest.HelyDto hely2 = new HelyfoglalasRequest.HelyDto();
+        hely2.setSor(1);
+        hely2.setOszlop(2);
+
+        HelyfoglalasRequest request = new HelyfoglalasRequest();
+        request.setVetitesId(vetitesId);
+        request.setNyugdijasDb(1);
+        request.setGyerekDb(1);
+        request.setHelyek(Arrays.asList(hely1, hely2));
+
+        Felhasznalok felhasznalo = new Felhasznalok();
+
+        boolean success = jegyService.helyfoglalasMentese(request, felhasznalo);
+
+        assertTrue(success);
+
+        ArgumentCaptor<List<Jegyek>> captor = ArgumentCaptor.forClass((Class) List.class);
+        verify(jegyekRepository, times(1)).saveAll(captor.capture());
+
+        List<Jegyek> savedJegyek = captor.getValue();
+        assertEquals(2, savedJegyek.size());
+        assertEquals(2100, savedJegyek.get(0).getVeglegesAr());
+        assertEquals(1500, savedJegyek.get(1).getVeglegesAr());
+    }
+
+    @Test
+    void testHelyfoglalasMenteseOnlyNincsKedvezmeny() {
+        Integer vetitesId = 1;
+        Termek terem = Termek.builder().alapar(2500).build();
+        Vetitesek vetites = Vetitesek.builder().terem_id(terem).build();
+
+        when(vetitesekRepository.findById(vetitesId)).thenReturn(Optional.of(vetites));
+
+        Kedvezmenyek nincs = Kedvezmenyek.builder().szazalek(0).build();
+
+        // Mind a 4-et be kell stubbolni itt is!
+        when(kedvezmenyekRepository.findById("Diák")).thenReturn(Optional.empty());
+        when(kedvezmenyekRepository.findById("Nyugdíjas")).thenReturn(Optional.empty());
+        when(kedvezmenyekRepository.findById("Gyerek")).thenReturn(Optional.empty());
+        when(kedvezmenyekRepository.findById("Nincs")).thenReturn(Optional.of(nincs));
+
+        HelyfoglalasRequest.HelyDto hely1 = new HelyfoglalasRequest.HelyDto();
+        hely1.setSor(2);
+        hely1.setOszlop(3);
+
+        HelyfoglalasRequest request = new HelyfoglalasRequest();
+        request.setVetitesId(vetitesId);
+        request.setHelyek(List.of(hely1));
+
+        boolean success = jegyService.helyfoglalasMentese(request, new Felhasznalok());
+
+        assertTrue(success);
+
+        ArgumentCaptor<List<Jegyek>> captor = ArgumentCaptor.forClass((Class) List.class);
+        verify(jegyekRepository, times(1)).saveAll(captor.capture());
+
+        List<Jegyek> savedJegyek = captor.getValue();
+        assertEquals(1, savedJegyek.size());
+        assertEquals(2500, savedJegyek.get(0).getVeglegesAr());
+    }
 }

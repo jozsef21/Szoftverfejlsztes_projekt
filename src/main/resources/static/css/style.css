@@ -784,3 +784,10 @@ button[type="submit"].login_submit {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+.nincs-vetites {
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 1.2rem;
+    color: #a0a0a0;
+}

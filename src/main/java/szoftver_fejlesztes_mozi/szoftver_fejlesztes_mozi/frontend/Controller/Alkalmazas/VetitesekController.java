@@ -11,6 +11,7 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Termek;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Vetitesek;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Alkalmazas.VetitesekService;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -117,6 +118,18 @@ public class VetitesekController {
         datumPicker.setPromptText("ÉÉÉÉ-HH-NN");
         datumPicker.setEditable(false);
 
+        // Múltbeli dátumok letiltása
+        datumPicker.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                if (date.isBefore(LocalDate.now())) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #e0e0e0;");
+                }
+            }
+        });
+
         ComboBox<String> idoCombo = new ComboBox<>(FXCollections.observableArrayList(
                 "10:00", "13:00", "16:00", "19:00", "21:30"
         ));
@@ -158,7 +171,7 @@ public class VetitesekController {
                 vetitesekService.saveVetites(kivalasztottFilmCim, kivalasztottTerem, datumPicker.getValue(), kivalasztottIdo);
 
             } catch (Exception e) {
-                new Alert(Alert.AlertType.ERROR, "Hibás dátum vagy idő formátum!").showAndWait();
+                new Alert(Alert.AlertType.ERROR, e.getMessage() != null ? e.getMessage() : "Hiba történt a mentés során!").showAndWait();
                 event.consume();
             }
         });
@@ -236,6 +249,18 @@ public class VetitesekController {
         DatePicker datumPicker = new DatePicker();
         datumPicker.setPromptText("ÉÉÉÉ-HH-NN");
         datumPicker.setEditable(false);
+
+        datumPicker.setDayCellFactory(picker -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate date, boolean empty) {
+                super.updateItem(date, empty);
+                if (date.isBefore(LocalDate.now())) {
+                    setDisable(true);
+                    setStyle("-fx-background-color: #e0e0e0;");
+                }
+            }
+        });
+
         if (kivalasztott.getKezdes_idopont() != null) {
             datumPicker.setValue(kivalasztott.getKezdes_idopont().toLocalDate());
         }
@@ -284,7 +309,7 @@ public class VetitesekController {
                 vetitesekService.updateVetites(kivalasztott, kivalasztottFilmCim, kivalasztottTerem, datumPicker.getValue(), kivalasztottIdo);
 
             } catch (Exception e) {
-                new Alert(Alert.AlertType.ERROR, "Hibás dátum vagy idő formátum!").showAndWait();
+                new Alert(Alert.AlertType.ERROR, e.getMessage() != null ? e.getMessage() : "Hiba történt a mentés során!").showAndWait();
                 event.consume();
             }
         });
@@ -295,7 +320,6 @@ public class VetitesekController {
         }
     }
 
-
     @FXML
     private void vetitesEltavolitas() {
         Vetitesek kivalasztott = tabla.getSelectionModel().getSelectedItem();
@@ -303,8 +327,16 @@ public class VetitesekController {
             new Alert(Alert.AlertType.WARNING, "Válassz ki egy vetítést a listából!").showAndWait();
             return;
         }
-        vetitesekService.deleteVetites(kivalasztott);
-        adatokBetolteseAdatbazisbol();
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Törlés megerősítése");
+        confirmationAlert.setHeaderText("Biztosan törölni szeretnéd a kiválasztott vetítést?");
+        confirmationAlert.setContentText("Ez a művelet nem vonható vissza.");
+
+        Optional<ButtonType> result = confirmationAlert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            vetitesekService.deleteVetites(kivalasztott);
+            adatokBetolteseAdatbazisbol();
+        }
     }
 
     @FXML

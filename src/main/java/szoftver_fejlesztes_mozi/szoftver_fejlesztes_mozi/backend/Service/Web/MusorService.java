@@ -6,6 +6,7 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Vetitesek
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.VetitesekRepository;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.TextStyle;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -22,8 +23,20 @@ public class MusorService {
     public record NapElem(String nev, String datum, String aktiv) {}
 
     public List<Vetitesek> getVetitesekByDatum(LocalDate celDatum) {
+        LocalDateTime now = LocalDateTime.now();
+
         return vetitesekRepository.findAll().stream()
-                .filter(v -> v.getKezdes_idopont().toLocalDate().equals(celDatum))
+                .filter(v -> v.getKezdes_idopont() != null)
+                .filter(v -> {
+                    LocalDate vetitesNapja = v.getKezdes_idopont().toLocalDate();
+                    if (!vetitesNapja.equals(celDatum)) {
+                        return false;
+                    }
+                    if (celDatum.equals(LocalDate.now())) {
+                        return v.getKezdes_idopont().isAfter(now);
+                    }
+                    return true;
+                })
                 .collect(Collectors.toList());
     }
 

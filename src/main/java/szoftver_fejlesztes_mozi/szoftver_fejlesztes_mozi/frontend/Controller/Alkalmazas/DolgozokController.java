@@ -131,8 +131,17 @@ public class DolgozokController {
             new Alert(Alert.AlertType.WARNING, "Válassz ki egy dolgozót a listából!").showAndWait();
             return;
         }
-        dolgozokService.deleteDolgozo(kivalasztott);
-        adatokBetolteseAdatbazisbol();
+
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Törlés megerősítése");
+        confirmationAlert.setHeaderText("Biztosan törölni szeretnéd a dolgozót: " + kivalasztott.getNev() + "?");
+        confirmationAlert.setContentText("Ez a művelet nem vonható vissza.");
+
+        Optional<ButtonType> result = confirmationAlert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            dolgozokService.deleteDolgozo(kivalasztott);
+            adatokBetolteseAdatbazisbol();
+        }
     }
 
     @FXML

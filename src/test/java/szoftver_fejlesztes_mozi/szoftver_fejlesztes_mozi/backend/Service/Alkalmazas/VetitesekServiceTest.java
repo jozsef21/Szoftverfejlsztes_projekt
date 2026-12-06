@@ -146,4 +146,89 @@ class VetitesekServiceTest {
 
         verify(vetitesekRepository, times(1)).delete(vetites);
     }
+
+    @Test
+    void testSaveVetitesRoomConflictThrowsException() {
+        String filmCim = "Matrix";
+        Filmek mockFilm = Filmek.builder().cim(filmCim).build();
+        Termek mockTermek = new Termek();
+        mockTermek.setID(1);
+        LocalDate datum = LocalDate.of(2026, 6, 10);
+        String ido = "18:30:00";
+        LocalDateTime parsedDateTime = LocalDateTime.of(2026, 6, 10, 18, 30, 0);
+        when(filmekRepository.findById(filmCim)).thenReturn(Optional.of(mockFilm));
+        Vetitesek existingVetites = Vetitesek.builder()
+                .id(1)
+                .terem_id(mockTermek)
+                .Kezdes_idopont(parsedDateTime)
+                .build();
+        when(vetitesekRepository.findAll()).thenReturn(Arrays.asList(existingVetites));
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            vetitesekService.saveVetites(filmCim, mockTermek, datum, ido);
+        });
+        assertEquals("Ebben a teremben ebben az időpontban már van egy másik vetítés!", exception.getMessage());
+        verify(vetitesekRepository, never()).save(any());
+    }
+
+    @Test
+    void testUpdateVetitesSuccess() {
+        Vetitesek existingVetites = Vetitesek.builder()
+                .id(1)
+                .build();
+        String filmCim = "Avatar";
+        Filmek mockFilm = Filmek.builder().cim(filmCim).build();
+        Termek mockTermek = new Termek();
+        mockTermek.setID(2);
+        LocalDate datum = LocalDate.of(2026, 7, 15);
+        String ido = "20:00:00";
+        when(filmekRepository.findById(filmCim)).thenReturn(Optional.of(mockFilm));
+        when(vetitesekRepository.findAll()).thenReturn(List.of()); // Nincs ütközés
+        vetitesekService.updateVetites(existingVetites, filmCim, mockTermek, datum, ido);
+        assertEquals(mockFilm, existingVetites.getFilmek_id());
+        assertEquals(mockTermek, existingVetites.getTerem_id());
+        assertEquals(LocalDateTime.of(2026, 7, 15, 20, 0, 0), existingVetites.getKezdes_idopont());
+        verify(vetitesekRepository, times(1)).save(existingVetites);
+    }
+
+    @Test
+    void testUpdateVetitesFilmNotFoundThrowsException() {
+        Vetitesek existingVetites = Vetitesek.builder().id(1).build();
+        String filmCim = "NemLetezoFilm";
+        Termek mockTermek = new Termek();
+        LocalDate datum = LocalDate.of(2026, 7, 15);
+        String ido = "20:00:00";
+        when(filmekRepository.findById(filmCim)).thenReturn(Optional.empty());
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            vetitesekService.updateVetites(existingVetites, filmCim, mockTermek, datum, ido);
+        });
+        assertEquals("Nem található ilyen film az adatbázisban!", exception.getMessage());
+        verify(vetitesekRepository, never()).save(any());
+    }
+
+    @Test
+    void testUpdateVetitesRoomConflictThrowsException() {
+        Vetitesek existingVetites = Vetitesek.builder()
+                .id(1)
+                .build();
+        String filmCim = "Matrix";
+        Filmek mockFilm = Filmek.builder().cim(filmCim).build();
+        Termek mockTermek = new Termek();
+        mockTermek.setID(1);
+        LocalDate datum = LocalDate.of(2026, 6, 10);
+        String ido = "18:30:00";
+        LocalDateTime parsedDateTime = LocalDateTime.of(2026, 6, 10, 18, 30, 0);
+
+        when(filmekRepository.findById(filmCim)).thenReturn(Optional.of(mockFilm));
+        Vetitesek conflictingVetites = Vetitesek.builder()
+                .id(2)
+                .terem_id(mockTermek)
+                .Kezdes_idopont(parsedDateTime)
+                .build();
+        when(vetitesekRepository.findAll()).thenReturn(Arrays.asList(conflictingVetites));
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> {
+            vetitesekService.updateVetites(existingVetites, filmCim, mockTermek, datum, ido);
+        });
+        assertEquals("Ebben a teremben ebben az időpontban már van egy másik vetítés!", exception.getMessage());
+        verify(vetitesekRepository, never()).save(any());
+    }
 }

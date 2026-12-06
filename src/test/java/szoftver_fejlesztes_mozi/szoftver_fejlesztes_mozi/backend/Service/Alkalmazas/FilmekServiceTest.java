@@ -104,4 +104,26 @@ class FilmekServiceTest {
         assertEquals(2, randomList.size());
         verify(filmekRepository, times(1)).findAll();
     }
+
+    @Test
+    void testUpdateFilm() {
+        Filmek film = new Filmek();
+        film.setCim("Régi Cím");
+        film.setRendezo("Régi Rendező");
+        film.setKiadas_ev(1995);
+        film.setMufaj("Dráma");
+
+        String ujCim = "Új Cím";
+        String ujRendezo = "Új Rendező";
+        int ujEv = 2023;
+        String ujMufaj = "Sci-Fi";
+
+        filmekService.updateFilm(film, ujCim, ujRendezo, ujEv, ujMufaj);
+        assertEquals(ujCim, film.getCim());
+        assertEquals(ujRendezo, film.getRendezo());
+        assertEquals(ujEv, film.getKiadas_ev());
+        assertEquals(ujMufaj, film.getMufaj());
+        assertEquals("/images/plakat/Új_Cím.jpg", film.getPlakat());
+        verify(filmekRepository, times(1)).save(film);
+    }
 }

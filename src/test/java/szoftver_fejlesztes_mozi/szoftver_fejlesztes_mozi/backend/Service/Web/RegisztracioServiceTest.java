@@ -42,8 +42,8 @@ class RegisztracioServiceTest {
     void testRegisterUserSuccess() {
         String username = "ujUser";
         String name = "Teszt Elek";
-        String password = "titkosJelszo";
-        String encryptedPassword = "titkositott_jelszo";
+        String password = "titkosJelszo22";
+        String encryptedPassword = "titkositott_jelszo22";
 
         when(userRepository.existsByregisztraltnev(username)).thenReturn(false);
 
@@ -64,5 +64,22 @@ class RegisztracioServiceTest {
         assertEquals(username, savedUser.getRegisztraltnev());
         assertEquals(name, savedUser.getNev());
         assertEquals(encryptedPassword, savedUser.getJelszo());
+    }
+
+    @Test
+    void testRegisterUserThreadInterrupted() {
+        String username = "ujUser";
+        String name = "Teszt Elek";
+        String password = "titkosJelszo";
+        when(userRepository.existsByregisztraltnev(username)).thenReturn(false);
+        Thread.currentThread().interrupt();
+        try {
+            boolean result = regisztracioService.registerUser(username, name, password);
+            assertTrue(result);
+        } finally {
+            Thread.interrupted();
+        }
+        verify(userRepository, times(1)).existsByregisztraltnev(username);
+        verify(userRepository, times(1)).save(any(Felhasznalok.class));
     }
 }

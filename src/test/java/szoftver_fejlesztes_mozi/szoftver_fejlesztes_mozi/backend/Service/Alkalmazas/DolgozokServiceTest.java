@@ -59,4 +59,19 @@ class DolgozokServiceTest {
 
         verify(dolgozokRepository, times(1)).delete(dolgozo);
     }
+    @Test
+    void testUpdateDolgozo() {
+        Dolgozok dolgozo = new Dolgozok();
+        dolgozo.setNev("Régi Név");
+        dolgozo.setMunkakor("Régi Munkakör");
+
+        String ujNev = "Nagy Béla";
+        String ujMunkakor = "Gépházkezelő";
+
+        dolgozokService.updateDolgozo(dolgozo, ujNev, ujMunkakor);
+
+        assertEquals(ujNev, dolgozo.getNev());
+        assertEquals(ujMunkakor, dolgozo.getMunkakor());
+        verify(dolgozokRepository, times(1)).save(dolgozo);
+    }
 }

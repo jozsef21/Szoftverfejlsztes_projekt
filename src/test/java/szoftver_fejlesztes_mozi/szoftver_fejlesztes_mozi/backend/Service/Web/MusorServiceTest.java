@@ -99,4 +99,32 @@ class MusorServiceTest {
         assertEquals("aktiv", napok.get(2).aktiv());
         assertEquals(targetDate.toString(), napok.get(2).datum());
     }
+
+    @Test
+    void testGetVetitesekByDatumTodayFiltering() {
+        LocalDate today = LocalDate.now();
+        LocalDateTime pastToday = today.atTime(0, 1);
+        LocalDateTime futureToday = today.atTime(23, 59);
+        Vetitesek vPast = new Vetitesek();
+        vPast.setKezdes_idopont(pastToday);
+        Vetitesek vFuture = new Vetitesek();
+        vFuture.setKezdes_idopont(futureToday);
+        Vetitesek vNull = new Vetitesek();
+        vNull.setKezdes_idopont(null);
+        when(vetitesekRepository.findAll()).thenReturn(Arrays.asList(vPast, vFuture, vNull));
+        List<Vetitesek> result = musorService.getVetitesekByDatum(today);
+        assertEquals(1, result.size());
+        assertEquals(vFuture, result.get(0));
+    }
+
+    @Test
+    void testGetNapokListaDayNameVariations() {
+        LocalDate futureDate = LocalDate.now().plusDays(3);
+        List<MusorService.NapElem> napok = musorService.getNapokLista(futureDate);
+        assertEquals(7, napok.size());
+        for (MusorService.NapElem elem : napok) {
+            assertNotNull(elem.nev());
+            assertNotNull(elem.datum());
+        }
+    }
 }

@@ -211,13 +211,22 @@ public class FilmekController {
             new Alert(Alert.AlertType.WARNING, "Válassz ki egy filmet a listából!").showAndWait();
             return;
         }
-        try {
-            filmekService.deleteFilm(kivalasztott);
-        } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR,
-                    "A film nem törölhető, mert tartozik hozzá vetítés!").showAndWait();
+
+        Alert confirmationAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmationAlert.setTitle("Törlés megerősítése");
+        confirmationAlert.setHeaderText("Biztosan törölni szeretnéd a filmet: " + kivalasztott.getCim() + "?");
+        confirmationAlert.setContentText("Ez a művelet nem vonható vissza.");
+
+        Optional<ButtonType> result = confirmationAlert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                filmekService.deleteFilm(kivalasztott);
+                adatokBetolteseAdatbazisbol();
+            } catch (Exception e) {
+                new Alert(Alert.AlertType.ERROR,
+                        "A film nem törölhető, mert tartozik hozzá vetítés!").showAndWait();
+            }
         }
-        adatokBetolteseAdatbazisbol();
     }
 
     @FXML

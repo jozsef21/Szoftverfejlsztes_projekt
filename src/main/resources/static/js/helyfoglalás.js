@@ -1,4 +1,3 @@
-// Konfiguráció kiolvasása a body data attribútumaiból
 const body = document.body;
 const vetitesId = parseInt(body.getAttribute('data-vetites-id')) || 1;
 const alapAr = parseInt(body.getAttribute('data-alapar')) || 3000;
@@ -18,6 +17,19 @@ let kedvezmenyek = {
 };
 
 document.addEventListener("DOMContentLoaded", function() {
+    const mentettHelyek = sessionStorage.getItem('pendingHelyek');
+    const mentettKedvezmenyek = sessionStorage.getItem('pendingKedvezmenyek');
+
+    if (mentettHelyek) {
+        kivalasztottHelyek = JSON.parse(mentettHelyek);
+        sessionStorage.removeItem('pendingHelyek');
+    }
+
+    if (mentettKedvezmenyek) {
+        kedvezmenyek = JSON.parse(mentettKedvezmenyek);
+        sessionStorage.removeItem('pendingKedvezmenyek');
+    }
+
     const szekElemek = document.querySelectorAll('.szek');
     szekElemek.forEach(element => {
         const sor = parseInt(element.getAttribute('data-sor'));
@@ -30,8 +42,15 @@ document.addEventListener("DOMContentLoaded", function() {
             element.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-error-light').trim();
             element.style.cursor = 'not-allowed';
             element.removeAttribute('onclick');
+        } else {
+            const isKivalasztott = kivalasztottHelyek.some(h => h.sor === sor && h.oszlop === oszlop);
+            if (isKivalasztott) {
+                element.classList.add('selected');
+                element.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-ok').trim();
+            }
         }
     });
+    frissitUI();
 });
 
 function showLoading(uzenet) {
@@ -199,10 +218,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 });
 
                 if (response.status === 401) {
+                    sessionStorage.setItem('pendingHelyek', JSON.stringify(kivalasztottHelyek));
+                    sessionStorage.setItem('pendingKedvezmenyek', JSON.stringify(kedvezmenyek));
                     showLoading("Bejelentkezés szükséges! Átirányítás...");
                     setTimeout(() => {
                         window.location.href = '/login';
-                    }, 5000);
+                    }, 3000);
                     return;
                 }
 

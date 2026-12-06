@@ -5,7 +5,6 @@
 
 <body class="centered_body">
 
-<!-- Betöltő overlay a regisztrációhoz -->
 <div id="loadingOverlay" class="loading-overlay">
     <div class="loading-spinner"></div>
     <p class="loading-text" id="loadingText">Regisztráció folyamatban...</p>
@@ -18,7 +17,6 @@
         <div id="reg_err" th:if="${error}" th:text="${error}"></div>
         <div id="reg_success" th:if="${successMessage}" th:text="${successMessage}"></div>
 
-        <!-- Hozzáadtunk egy id-t a formhoz -->
         <form action="/regisztracio" method="POST" id="regForm">
             <div class="form-group">
                 <label for="username">Felhasználónév:</label>
@@ -40,7 +38,6 @@
     </div>
 </div>
 
-<!-- JavaScript az overlay aktiválásához a beküldés pillanatában -->
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         const regForm = document.getElementById('regForm');
@@ -48,7 +45,6 @@
 
         if (regForm && overlay) {
             regForm.addEventListener('submit', function() {
-                // Megjelenítjük a töltő képernyőt
                 overlay.style.display = 'flex';
             });
         }

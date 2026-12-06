@@ -46,6 +46,21 @@ public class VetitesekService {
         return filmekRepository.findById(cim).orElse(null);
     }
 
+    public boolean isTeremFoglalt(Termek terem, LocalDateTime ujKezdes, Vetitesek kivetel) {
+        List<Vetitesek> allVetitesek = vetitesekRepository.findAll();
+        for (Vetitesek v : allVetitesek) {
+            if (kivetel != null && v.getId().equals(kivetel.getId())) {
+                continue;
+            }
+            if (v.getTerem_id() != null && v.getTerem_id().getID().equals(terem.getID())) {
+                if (v.getKezdes_idopont() != null && v.getKezdes_idopont().equals(ujKezdes)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public void saveVetites(String filmCim, Termek terem, LocalDate datum, String ido) {
         Filmek filmEntity = findFilmByCim(filmCim);
         if (filmEntity == null) {
@@ -54,6 +69,10 @@ public class VetitesekService {
 
         String teljesIdopontStr = datum.toString() + "T" + ido;
         LocalDateTime parsedDateTime = LocalDateTime.parse(teljesIdopontStr);
+
+        if (isTeremFoglalt(terem, parsedDateTime, null)) {
+            throw new IllegalStateException("Ebben a teremben ebben az időpontban már van egy másik vetítés!");
+        }
 
         Vetitesek uj = Vetitesek.builder()
                 .filmek_id(filmEntity)
@@ -72,6 +91,10 @@ public class VetitesekService {
 
         String teljesIdopontStr = datum.toString() + "T" + ido;
         LocalDateTime parsedDateTime = LocalDateTime.parse(teljesIdopontStr);
+
+        if (isTeremFoglalt(terem, parsedDateTime, vetites)) {
+            throw new IllegalStateException("Ebben a teremben ebben az időpontban már van egy másik vetítés!");
+        }
 
         vetites.setFilmek_id(filmEntity);
         vetites.setTerem_id(terem);
