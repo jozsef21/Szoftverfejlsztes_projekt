@@ -7,6 +7,7 @@
     --color-general: mintcream;
 
     --color-ok: #43e898;
+    --color-ok-strong: #359656;
     --color-error-light: #ff4d4d;
     --color-error-deep: #ce2029;
 }
@@ -137,6 +138,24 @@ body {
 
 .menublokk {
     min-height: 250px;
+    padding: 20px 28px;
+}
+
+.menu_sor {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    width: 100%;
+}
+
+.menu_sor p {
+    margin: 0;
+}
+
+.menu_ar {
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .kis_menublokk {
@@ -282,7 +301,8 @@ input {
 
 /* hover effects */
 .nap-gomb:hover, button[type="submit"]:hover, .menusor button:hover,
-.prev_button:hover, .login_button:hover, .registration_button:hover, .nav-box:hover {
+.prev_button:hover, .login_button:hover, .registration_button:hover, .nav-box:hover,
+.back_ticketpage:hover {
     color: var(--color-general);
 }
 
@@ -721,7 +741,7 @@ button[type="submit"].login_submit {
 }
 
 #reg_success {
-    color: var(--color-ok);
+    color: var(--color-ok-strong);
     margin-bottom: 15px;
     font-weight: bold;
 }
