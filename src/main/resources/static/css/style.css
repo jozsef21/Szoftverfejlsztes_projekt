@@ -141,7 +141,7 @@ body {
 
 .kis_menublokk {
     width: 200px;
-    height: 200px;
+    height: 400px;
     flex: 1;
     align-items: center;
     gap: 8px;
@@ -274,6 +274,10 @@ h3 {
 
 input {
     background-color: var(--color-general);
+}
+
+.text-centered {
+    text-align: center;
 }
 
 /* hover effects */
