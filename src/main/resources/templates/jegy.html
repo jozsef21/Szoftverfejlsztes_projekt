@@ -123,7 +123,7 @@
 
             if (isFoglalt) {
                 element.classList.add('foglalt');
-                element.style.backgroundColor = '#de7257';
+                element.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-error-light').trim();
                 element.style.cursor = 'not-allowed';
                 element.removeAttribute('onclick');
             }
@@ -163,7 +163,7 @@
             if(hibaDiv) hibaDiv.textContent = '';
             kivalasztottHelyek.push({ sor: sor, oszlop: oszlop });
             element.classList.add('selected');
-            element.style.backgroundColor = '#43e898';
+            element.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-ok').trim();
         }
 
         frissitUI();
@@ -288,7 +288,7 @@
 
                 if (response.status === 401) {
                     if(hibaDiv) {
-                        hibaDiv.style.color = "#de7257";
+                        hibaDiv.style.color = getComputedStyle(document.documentElement).getPropertyValue('--color-error-light').trim();
                         hibaDiv.textContent = "Helyfoglaláshoz bejelentkezés szükséges!";
                         hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
@@ -301,7 +301,7 @@
                 if (response.ok) {
                     const eredmeny = await response.json();
                     if(hibaDiv) {
-                        hibaDiv.style.color = "#43e898";
+                        hibaDiv.style.color = "";
                         hibaDiv.textContent = eredmeny.message || "A helyfoglalás sikeresen megtörtént!";
                         hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
@@ -311,7 +311,7 @@
                 } else {
                     const hiba = await response.json();
                     if(hibaDiv) {
-                        hibaDiv.style.color = "#de7257";
+                        hibaDiv.style.color = getComputedStyle(document.documentElement).getPropertyValue('--color-error-light').trim();
                         hibaDiv.textContent = hiba.error || "Hiba történt a foglalás során.";
                         hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
@@ -320,7 +320,7 @@
             } catch (error) {
                 console.error('Hiba:', error);
                 if(hibaDiv) {
-                    hibaDiv.style.color = "#de7257";
+                    hibaDiv.style.color = getComputedStyle(document.documentElement).getPropertyValue('--color-error-light').trim();
                     hibaDiv.textContent = "Kommunikációs hiba a szerverrel.";
                     hibaDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
