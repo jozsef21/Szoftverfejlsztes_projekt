@@ -276,8 +276,9 @@ input {
     background-color: var(--color-general);
 }
 
-/*hover effects*/
-.nap-gomb:hover, button[type="submit"]:hover, .menusor button:hover {
+/* hover effects */
+.nap-gomb:hover, button[type="submit"]:hover, .menusor button:hover,
+.prev_button:hover, .login_button:hover, .registration_button:hover, .nav-box:hover {
     color: var(--color-general);
 }
 
@@ -702,7 +703,7 @@ button[type="submit"].login_submit {
     cursor: pointer;
 }
 
-.nap-gomb.aktiv {
+.nap-gomb.aktiv, .nap-gomb.aktiv:hover {
     color: var(--color-filler-bright);
     background: none;
     opacity: 1;
@@ -710,7 +711,7 @@ button[type="submit"].login_submit {
 }
 
 #reg_err {
-    color: var(--color-error-deep); /* #ff4d4d old coloring */
+    color: var(--color-error-deep);
     margin-bottom: 15px;
     font-weight: bold;
 }
