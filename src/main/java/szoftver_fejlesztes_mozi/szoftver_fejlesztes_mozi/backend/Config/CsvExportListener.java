@@ -19,7 +19,6 @@ public class CsvExportListener {
     private final VetitesekRepository vetitesRepo;
     private final JegyekRepository jegyRepo;
 
-    // Modern konstruktoros injektálás (@Autowired nem szükséges egynél több konstruktornál)
     public CsvExportListener(DolgozokRepository dolgRepo,
                              FelhasznalokRepository felhRepo,
                              FilmekRepository filmRepo,

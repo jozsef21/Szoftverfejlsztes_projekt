@@ -79,7 +79,6 @@ class FilmekServiceTest {
         assertEquals(rendezo, saved.getRendezo());
         assertEquals(kiadasEv, saved.getKiadas_ev());
         assertEquals(mufaj, saved.getMufaj());
-        // Ellenőrizzük a szóközök aláhúzásra cserélését és a plakát útvonal generálást
         assertEquals("/images/plakat/A_Gyuru_Ur.jpg", saved.getPlakat());
     }
 
