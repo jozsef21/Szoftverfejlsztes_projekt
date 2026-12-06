@@ -17,6 +17,13 @@ public class RegisztracioService {
     }
 
     public boolean registerUser(String username, String name, String password) {
+        // Szándékos 1 másodperces késleltetés, hogy a regisztrációs overlay jól látszódjon
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
         if (userRepository.existsByregisztraltnev(username)) {
             return false;
         }

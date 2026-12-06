@@ -4,26 +4,46 @@
 <head th:replace="~{fragments :: common-head('Absolute Cinema')}"></head>
 
 <body class="centered_body">
-    <div class="prev_button" th:data-prev="${session.prevPage ?: '/'}" onclick="window.location.href=this.getAttribute('data-prev')">Vissza</div>
-    <div class="login_container">
-        <h2 class="login_h2">Bejelentkezés</h2>
-        <div class="login_box">
-            <div id="login_err" th:if="${error}" th:text="${error}"></div>
-            <form action="/login" method="POST">
-                <div class="form-group">
-                    <label for="username">Felhasználónév:</label>
-                    <input type="text" id="username" name="username" th:value="${username}" required>
-                </div>
 
-                <div class="form-group">
-                    <label for="password">Jelszó:</label>
-                    <input type="password" id="password" name="password" required>
-                </div>
+<!-- Betöltő overlay a bejelentkezéshez -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-text" id="loadingText">Bejelentkezés folyamatban...</p>
+</div>
 
-                <button class="login_submit" type="submit">Belépés</button>
-            </form>
-            <p>Még nincs fiókja? <a th:href="@{/regisztracio}" href="/regisztracio">Regiszráljon itt</a>!</p>
-        </div>
+<div class="prev_button" th:data-prev="${session.prevPage ?: '/'}" onclick="window.location.href=this.getAttribute('data-prev')">Vissza</div>
+<div class="login_container">
+    <h2 class="login_h2">Bejelentkezés</h2>
+    <div class="login_box">
+        <div id="login_err" th:if="${error}" th:text="${error}"></div>
+        <form action="/login" method="POST" id="loginForm">
+            <div class="form-group">
+                <label for="username">Felhasználónév:</label>
+                <input type="text" id="username" name="username" th:value="${username}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Jelszó:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button class="login_submit" type="submit">Belépés</button>
+        </form>
+        <p>Még nincs fiókja? <a th:href="@{/regisztracio}" href="/regisztracio">Regiszráljon itt</a>!</p>
     </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const loginForm = document.getElementById('loginForm');
+        const overlay = document.getElementById('loadingOverlay');
+
+        if (loginForm && overlay) {
+            loginForm.addEventListener('submit', function() {
+                overlay.style.display = 'flex';
+            });
+        }
+    });
+</script>
 </body>
 </html>

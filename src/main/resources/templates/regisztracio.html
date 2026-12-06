@@ -4,13 +4,22 @@
 <head th:replace="~{fragments :: common-head('Absolute Cinema')}"></head>
 
 <body class="centered_body">
+
+<!-- Betöltő overlay a regisztrációhoz -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-text" id="loadingText">Regisztráció folyamatban...</p>
+</div>
+
 <div class="prev_button" th:data-prev="${session.prevPage ?: '/'}" onclick="window.location.href=this.getAttribute('data-prev')">Vissza</div>
 <div class="login_container">
     <h2 class="login_h2">Regisztráció</h2>
     <div class="login_box">
         <div id="reg_err" th:if="${error}" th:text="${error}"></div>
         <div id="reg_success" th:if="${successMessage}" th:text="${successMessage}"></div>
-        <form action="/regisztracio" method="POST">
+
+        <!-- Hozzáadtunk egy id-t a formhoz -->
+        <form action="/regisztracio" method="POST" id="regForm">
             <div class="form-group">
                 <label for="username">Felhasználónév:</label>
                 <input type="text" id="username" name="username" required>
@@ -30,5 +39,20 @@
         </form>
     </div>
 </div>
+
+<!-- JavaScript az overlay aktiválásához a beküldés pillanatában -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const regForm = document.getElementById('regForm');
+        const overlay = document.getElementById('loadingOverlay');
+
+        if (regForm && overlay) {
+            regForm.addEventListener('submit', function() {
+                // Megjelenítjük a töltő képernyőt
+                overlay.style.display = 'flex';
+            });
+        }
+    });
+</script>
 </body>
 </html>
