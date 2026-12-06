@@ -44,6 +44,19 @@ public class FilmekService {
         filmekRepository.save(uj);
     }
 
+    public void updateFilm(Filmek film, String cim, String rendezo, int kiadasEv, String mufaj) {
+        String formatumCim = cim.replace(" ", "_");
+        String generatedPlakatPath = "/images/plakat/" + formatumCim + ".jpg";
+
+        film.setCim(cim);
+        film.setRendezo(rendezo);
+        film.setKiadas_ev(kiadasEv);
+        film.setMufaj(mufaj);
+        film.setPlakat(generatedPlakatPath);
+
+        filmekRepository.save(film);
+    }
+
     public void deleteFilm(Filmek film) {
         filmekRepository.delete(film);
     }

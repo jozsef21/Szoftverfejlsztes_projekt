@@ -170,6 +170,133 @@ public class VetitesekController {
     }
 
     @FXML
+    private void vetitesModositas() {
+        Vetitesek kivalasztott = tabla.getSelectionModel().getSelectedItem();
+        if (kivalasztott == null) {
+            new Alert(Alert.AlertType.WARNING, "Válassz ki egy vetítést a listából a módosításhoz!").showAndWait();
+            return;
+        }
+
+        List<String> filmCimek = vetitesekService.getAllFilmCimek();
+
+        TextField filmField = new TextField(kivalasztott.getFilmek_id() != null ? kivalasztott.getFilmek_id().getCim() : "");
+        filmField.setPromptText("Film címe");
+
+        ContextMenu suggestionsMenu = new ContextMenu();
+
+        filmField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                suggestionsMenu.hide();
+                return;
+            }
+
+            String kereses = newVal.toLowerCase();
+            List<String> szurt = filmCimek.stream()
+                    .filter(c -> c.toLowerCase().startsWith(kereses))
+                    .collect(Collectors.toList());
+
+            if (szurt.isEmpty()) {
+                suggestionsMenu.hide();
+            } else {
+                suggestionsMenu.getItems().clear();
+                for (String cim : szurt) {
+                    MenuItem item = new MenuItem(cim);
+                    item.setOnAction(e -> {
+                        filmField.setText(cim);
+                        suggestionsMenu.hide();
+                    });
+                    suggestionsMenu.getItems().add(item);
+                }
+                if (!suggestionsMenu.isShowing()) {
+                    suggestionsMenu.show(filmField, javafx.geometry.Side.BOTTOM, 0, 0);
+                }
+            }
+        });
+
+        List<Termek> termekLista = vetitesekService.getAllTermekek();
+        ComboBox<Termek> teremCombo = new ComboBox<>(FXCollections.observableArrayList(termekLista));
+        teremCombo.setPromptText("Válassz termet");
+        teremCombo.setValue(kivalasztott.getTerem_id());
+
+        teremCombo.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Termek item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? "" : item.getNev());
+            }
+        });
+        teremCombo.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Termek item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? "" : item.getNev());
+            }
+        });
+
+        DatePicker datumPicker = new DatePicker();
+        datumPicker.setPromptText("ÉÉÉÉ-HH-NN");
+        datumPicker.setEditable(false);
+        if (kivalasztott.getKezdes_idopont() != null) {
+            datumPicker.setValue(kivalasztott.getKezdes_idopont().toLocalDate());
+        }
+
+        ComboBox<String> idoCombo = new ComboBox<>(FXCollections.observableArrayList(
+                "10:00", "13:00", "16:00", "19:00", "21:30"
+        ));
+        idoCombo.setPromptText("Válassz időpontot");
+        if (kivalasztott.getKezdes_idopont() != null) {
+            idoCombo.setValue(kivalasztott.getKezdes_idopont().toLocalTime().toString());
+        }
+
+        GridPane racs = new GridPane();
+        racs.setHgap(10);
+        racs.setVgap(10);
+        racs.addRow(0, new Label("Film:"), filmField);
+        racs.addRow(1, new Label("Terem:"), teremCombo);
+        racs.addRow(2, new Label("Dátum:"), datumPicker);
+        racs.addRow(3, new Label("Időpont:"), idoCombo);
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Vetítés módosítása");
+        dialog.getDialogPane().setContent(racs);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        Button okButton = (Button) dialog.getDialogPane().lookupButton(ButtonType.OK);
+        okButton.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
+            String kivalasztottFilmCim = filmField.getText().trim();
+            Termek kivalasztottTerem = teremCombo.getValue();
+            String kivalasztottIdo = idoCombo.getValue();
+
+            if (kivalasztottFilmCim.isEmpty() || kivalasztottTerem == null
+                    || datumPicker.getValue() == null || kivalasztottIdo == null || kivalasztottIdo.isEmpty()) {
+                new Alert(Alert.AlertType.WARNING, "Töltsd ki az összes mezőt!").showAndWait();
+                event.consume();
+                return;
+            }
+
+            try {
+                if (vetitesekService.findFilmByCim(kivalasztottFilmCim) == null) {
+                    new Alert(Alert.AlertType.WARNING, "Nem található ilyen film az adatbázisban!").showAndWait();
+                    event.consume();
+                    return;
+                }
+
+                vetitesekService.updateVetites(kivalasztott, kivalasztottFilmCim, kivalasztottTerem, datumPicker.getValue(), kivalasztottIdo);
+
+            } catch (Exception e) {
+                new Alert(Alert.AlertType.ERROR, "Hibás dátum vagy idő formátum!").showAndWait();
+                event.consume();
+            }
+        });
+
+        Optional<ButtonType> eredmeny = dialog.showAndWait();
+        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
+            adatokBetolteseAdatbazisbol();
+        }
+    }
+
+
+    @FXML
     private void vetitesEltavolitas() {
         Vetitesek kivalasztott = tabla.getSelectionModel().getSelectedItem();
         if (kivalasztott == null) {

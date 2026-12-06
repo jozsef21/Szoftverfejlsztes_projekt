@@ -121,6 +121,90 @@ public class FilmekController {
     }
 
     @FXML
+    private void filmModositas() {
+        Filmek kivalasztott = tabla.getSelectionModel().getSelectedItem();
+        if (kivalasztott == null) {
+            new Alert(Alert.AlertType.WARNING, "Válassz ki egy filmet a listából a módosításhoz!").showAndWait();
+            return;
+        }
+
+        TextField cim = new TextField(kivalasztott.getCim());
+        cim.setPromptText("Cím");
+
+        TextField rendezo = new TextField(kivalasztott.getRendezo());
+        rendezo.setPromptText("Rendező(k)");
+
+        TextField ev = new TextField(String.valueOf(kivalasztott.getKiadas_ev()));
+        ev.setPromptText("Kiadás éve (pl. 2024)");
+        ev.setTextFormatter(new TextFormatter<>(change -> {
+            String ujszoveg = change.getControlNewText();
+            if (ujszoveg.matches("\\d{0,4}")) {
+                return change;
+            }
+            return null;
+        }));
+
+        TextField mufaj = new TextField(kivalasztott.getMufaj());
+        mufaj.setPromptText("Műfaj(ok)");
+
+        GridPane racs = new GridPane();
+        racs.setHgap(10);
+        racs.setVgap(10);
+        racs.addRow(0, new Label("Cím:"), cim);
+        racs.addRow(1, new Label("Rendező:"), rendezo);
+        racs.addRow(2, new Label("Kiadás éve:"), ev);
+        racs.addRow(3, new Label("Műfaj:"), mufaj);
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Film módosítása");
+        dialog.getDialogPane().setContent(racs);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        Button okButton = (Button) dialog.getDialogPane().lookupButton(ButtonType.OK);
+        okButton.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
+            String filmCim = cim.getText().trim();
+            String rendezoSzoveg = rendezo.getText().trim();
+            String evSzoveg = ev.getText().trim();
+            String mufajSzoveg = mufaj.getText().trim();
+
+            if (filmCim.isEmpty() || rendezoSzoveg.isEmpty() || evSzoveg.isEmpty() || mufajSzoveg.isEmpty()) {
+                new Alert(Alert.AlertType.WARNING, "Töltsd ki az összes mezőt!").showAndWait();
+                event.consume();
+                return;
+            }
+
+            int evSzam;
+            try {
+                evSzam = Integer.parseInt(evSzoveg);
+            } catch (NumberFormatException e) {
+                new Alert(Alert.AlertType.WARNING, "A kiadás éve szám legyen!").showAndWait();
+                event.consume();
+                return;
+            }
+
+            if (!filmekService.isYearValid(evSzam)) {
+                int maxYear = java.time.Year.now().getValue();
+                new Alert(Alert.AlertType.WARNING, "Kérlek, adj meg egy valós évszámot 1900 és " + maxYear + " között!").showAndWait();
+                event.consume();
+                return;
+            }
+
+            // Ha megváltoztatta a címet, ellenőrizzük, hogy az új cím létezik-e már máshol
+            if (!filmCim.equals(kivalasztott.getCim()) && filmekService.existsByCim(filmCim)) {
+                new Alert(Alert.AlertType.WARNING, "Ilyen című film már létezik!").showAndWait();
+                event.consume();
+                return;
+            }
+
+            filmekService.updateFilm(kivalasztott, filmCim, rendezoSzoveg, evSzam, mufajSzoveg);
+        });
+
+        Optional<ButtonType> eredmeny = dialog.showAndWait();
+        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
+            adatokBetolteseAdatbazisbol();
+        }
+    }
+    @FXML
     private void filmEltavolitas() {
         Filmek kivalasztott = tabla.getSelectionModel().getSelectedItem();
         if (kivalasztott == null) {

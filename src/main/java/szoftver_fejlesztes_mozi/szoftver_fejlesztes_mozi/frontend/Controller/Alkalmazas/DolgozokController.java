@@ -45,7 +45,7 @@ public class DolgozokController {
     private void dolgozoHozzaadas() {
         TextField nev = new TextField();
         nev.setPromptText("Név");
-        ComboBox<String> beosztasCombo = new ComboBox<>(FXCollections.observableArrayList("Pénztáros", "Jegykezelő", "Büfés"));
+        ComboBox<String> beosztasCombo = new ComboBox<>(FXCollections.observableArrayList("Pénztáros", "Jegykezelő", "Büfés","Vetítő"));
         beosztasCombo.setPromptText("Válassz munkakört");
 
         GridPane racs = new GridPane();
@@ -71,6 +71,51 @@ public class DolgozokController {
             }
 
             dolgozokService.saveDolgozo(dolgozoNev, kivasztottMunkakor);
+        });
+
+        Optional<ButtonType> eredmeny = dialog.showAndWait();
+        if (eredmeny.isPresent() && eredmeny.get() == ButtonType.OK) {
+            adatokBetolteseAdatbazisbol();
+        }
+    }
+
+    @FXML
+    private void dolgozoModositas() {
+        Dolgozok kivalasztott = tabla.getSelectionModel().getSelectedItem();
+        if (kivalasztott == null) {
+            new Alert(Alert.AlertType.WARNING, "Válassz ki egy dolgozót a listából a módosításhoz!").showAndWait();
+            return;
+        }
+
+        TextField nev = new TextField(kivalasztott.getNev());
+        nev.setPromptText("Név");
+
+        ComboBox<String> beosztasCombo = new ComboBox<>(FXCollections.observableArrayList("Pénztáros", "Jegykezelő", "Büfés","Vetítő"));
+        beosztasCombo.setValue(kivalasztott.getMunkakor());
+
+        GridPane racs = new GridPane();
+        racs.setHgap(10);
+        racs.setVgap(10);
+        racs.addRow(0, new Label("Név:"), nev);
+        racs.addRow(1, new Label("Beosztás:"), beosztasCombo);
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Dolgozó módosítása");
+        dialog.getDialogPane().setContent(racs);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        Button okButton = (Button) dialog.getDialogPane().lookupButton(ButtonType.OK);
+        okButton.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
+            String dolgozoNev = nev.getText().trim();
+            String kivasztottMunkakor = beosztasCombo.getValue();
+
+            if (dolgozoNev.isEmpty() || kivasztottMunkakor == null || kivasztottMunkakor.isEmpty()) {
+                new Alert(Alert.AlertType.WARNING, "Add meg a nevet és válassz munkakört!").showAndWait();
+                event.consume();
+                return;
+            }
+
+            dolgozokService.updateDolgozo(kivalasztott, dolgozoNev, kivasztottMunkakor);
         });
 
         Optional<ButtonType> eredmeny = dialog.showAndWait();

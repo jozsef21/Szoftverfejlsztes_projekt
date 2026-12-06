@@ -64,6 +64,22 @@ public class VetitesekService {
         vetitesekRepository.save(uj);
     }
 
+    public void updateVetites(Vetitesek vetites, String filmCim, Termek terem, LocalDate datum, String ido) {
+        Filmek filmEntity = findFilmByCim(filmCim);
+        if (filmEntity == null) {
+            throw new IllegalArgumentException("Nem található ilyen film az adatbázisban!");
+        }
+
+        String teljesIdopontStr = datum.toString() + "T" + ido;
+        LocalDateTime parsedDateTime = LocalDateTime.parse(teljesIdopontStr);
+
+        vetites.setFilmek_id(filmEntity);
+        vetites.setTerem_id(terem);
+        vetites.setKezdes_idopont(parsedDateTime);
+
+        vetitesekRepository.save(vetites);
+    }
+
     public void deleteVetites(Vetitesek vetites) {
         vetitesekRepository.delete(vetites);
     }

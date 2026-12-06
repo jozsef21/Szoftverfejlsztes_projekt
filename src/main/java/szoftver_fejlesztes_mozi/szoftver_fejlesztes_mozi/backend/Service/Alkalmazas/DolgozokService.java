@@ -27,6 +27,12 @@ public class DolgozokService {
         dolgozokRepository.save(uj);
     }
 
+    public void updateDolgozo(Dolgozok dolgozo, String ujNev, String ujMunkakor) {
+        dolgozo.setNev(ujNev);
+        dolgozo.setMunkakor(ujMunkakor);
+        dolgozokRepository.save(dolgozo);
+    }
+
     public void deleteDolgozo(Dolgozok dolgozo) {
         dolgozokRepository.delete(dolgozo);
     }
