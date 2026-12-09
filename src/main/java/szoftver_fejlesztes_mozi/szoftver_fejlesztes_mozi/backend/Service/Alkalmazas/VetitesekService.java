@@ -11,6 +11,7 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.Veti
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,8 +34,13 @@ public class VetitesekService {
     }
 
     public List<String> getAllFilmCimek() {
+        java.text.Collator collator = java.text.Collator.getInstance(new java.util.Locale("hu", "HU"));
+        collator.setStrength(java.text.Collator.PRIMARY);
+
         return filmekRepository.findAll().stream()
                 .map(Filmek::getCim)
+                .filter(Objects::nonNull)
+                .sorted(collator)
                 .collect(Collectors.toList());
     }
 

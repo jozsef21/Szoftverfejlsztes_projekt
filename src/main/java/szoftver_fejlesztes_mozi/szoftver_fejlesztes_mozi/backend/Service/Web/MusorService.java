@@ -1,8 +1,11 @@
 package szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Web;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Filmek;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Jegyek;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Vetitesek;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.JegyekRepository;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.VetitesekRepository;
 
 import java.time.LocalDate;
@@ -15,17 +18,36 @@ import java.util.stream.Collectors;
 public class MusorService {
 
     private final VetitesekRepository vetitesekRepository;
+    private final JegyekRepository jegyekRepository;
 
-    public MusorService(VetitesekRepository vetitesekRepository) {
+    public MusorService(VetitesekRepository vetitesekRepository, JegyekRepository jegyekRepository) {
         this.vetitesekRepository = vetitesekRepository;
+        this.jegyekRepository = jegyekRepository;
     }
-
     public record NapElem(String nev, String datum, String aktiv) {}
 
+    @Transactional
     public List<Vetitesek> getVetitesekByDatum(LocalDate celDatum) {
         LocalDateTime now = LocalDateTime.now();
+        List<Vetitesek> osszesVetites = vetitesekRepository.findAll();
 
-        return vetitesekRepository.findAll().stream()
+        Set<Integer> torlendoVetitesIds = osszesVetites.stream()
+                .filter(v -> v.getKezdes_idopont() != null && v.getKezdes_idopont().isBefore(now))
+                .map(Vetitesek::getId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        if (!torlendoVetitesIds.isEmpty()) {
+            List<Jegyek> torlendoJegyek = jegyekRepository.findAll().stream()
+                    .filter(j -> j.getVetites() != null && torlendoVetitesIds.contains(j.getVetites().getId()))
+                    .toList();
+
+            if (!torlendoJegyek.isEmpty()) {
+                jegyekRepository.deleteAll(torlendoJegyek);
+            }
+        }
+
+        return osszesVetites.stream()
                 .filter(v -> v.getKezdes_idopont() != null)
                 .filter(v -> {
                     LocalDate vetitesNapja = v.getKezdes_idopont().toLocalDate();
@@ -41,8 +63,18 @@ public class MusorService {
     }
 
     public Map<Filmek, List<Vetitesek>> csoportositFilmenkent(List<Vetitesek> vetitesek) {
+        Comparator<Vetitesek> idoSzerint = Comparator.comparing(
+                Vetitesek::getKezdes_idopont,
+                Comparator.nullsLast(Comparator.naturalOrder())
+        );
+
         return vetitesek.stream()
-                .collect(Collectors.groupingBy(Vetitesek::getFilmek_id));
+                .sorted(idoSzerint)
+                .collect(Collectors.groupingBy(
+                        Vetitesek::getFilmek_id,
+                        LinkedHashMap::new,
+                        Collectors.toList()
+                ));
     }
 
     public List<NapElem> getNapokLista(LocalDate celDatum) {
@@ -77,4 +109,5 @@ public class MusorService {
 
         return napokLista;
     }
+
 }

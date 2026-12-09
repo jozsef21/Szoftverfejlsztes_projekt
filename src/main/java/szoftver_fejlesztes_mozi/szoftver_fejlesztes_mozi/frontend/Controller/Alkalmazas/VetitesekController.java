@@ -11,8 +11,11 @@ import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Termek;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Vetitesek;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Service.Alkalmazas.VetitesekService;
 
+import java.text.Collator;
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -57,14 +60,11 @@ public class VetitesekController {
         vetitesekLista.setAll(adatok);
     }
 
-    @FXML
-    private void vetitesHozzaadas() {
-        List<String> filmCimek = vetitesekService.getAllFilmCimek();
-
-        TextField filmField = new TextField();
-        filmField.setPromptText("Film címe");
-
+    private void configureFilmAutocomplete(TextField filmField, List<String> filmCimek) {
         ContextMenu suggestionsMenu = new ContextMenu();
+        Collator collator = Collator.getInstance(new Locale("hu", "HU"));
+        collator.setStrength(Collator.PRIMARY);
+        Comparator<String> abcComparator = collator::compare;
 
         filmField.textProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal == null || newVal.trim().isEmpty()) {
@@ -72,9 +72,10 @@ public class VetitesekController {
                 return;
             }
 
-            String kereses = newVal.toLowerCase();
+            String kereses = newVal.trim().toLowerCase();
             List<String> szurt = filmCimek.stream()
-                    .filter(c -> c.toLowerCase().startsWith(kereses))
+                    .filter(c -> c != null && c.toLowerCase().startsWith(kereses))
+                    .sorted(abcComparator)
                     .collect(Collectors.toList());
 
             if (szurt.isEmpty()) {
@@ -94,6 +95,15 @@ public class VetitesekController {
                 }
             }
         });
+    }
+
+    @FXML
+    private void vetitesHozzaadas() {
+        List<String> filmCimek = vetitesekService.getAllFilmCimek();
+
+        TextField filmField = new TextField();
+        filmField.setPromptText("Film címe");
+        configureFilmAutocomplete(filmField, filmCimek);
 
         List<Termek> termekLista = vetitesekService.getAllTermekek();
         ComboBox<Termek> teremCombo = new ComboBox<>(FXCollections.observableArrayList(termekLista));
@@ -118,7 +128,6 @@ public class VetitesekController {
         datumPicker.setPromptText("ÉÉÉÉ-HH-NN");
         datumPicker.setEditable(false);
 
-        // Múltbeli dátumok letiltása
         datumPicker.setDayCellFactory(picker -> new DateCell() {
             @Override
             public void updateItem(LocalDate date, boolean empty) {
@@ -131,7 +140,7 @@ public class VetitesekController {
         });
 
         ComboBox<String> idoCombo = new ComboBox<>(FXCollections.observableArrayList(
-                "10:00", "13:00", "16:00", "19:00", "21:30"
+                "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "21:05", "21:07" , "21:10"
         ));
         idoCombo.setPromptText("Válassz időpontot");
 
@@ -194,37 +203,7 @@ public class VetitesekController {
 
         TextField filmField = new TextField(kivalasztott.getFilmek_id() != null ? kivalasztott.getFilmek_id().getCim() : "");
         filmField.setPromptText("Film címe");
-
-        ContextMenu suggestionsMenu = new ContextMenu();
-
-        filmField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal == null || newVal.trim().isEmpty()) {
-                suggestionsMenu.hide();
-                return;
-            }
-
-            String kereses = newVal.toLowerCase();
-            List<String> szurt = filmCimek.stream()
-                    .filter(c -> c.toLowerCase().startsWith(kereses))
-                    .collect(Collectors.toList());
-
-            if (szurt.isEmpty()) {
-                suggestionsMenu.hide();
-            } else {
-                suggestionsMenu.getItems().clear();
-                for (String cim : szurt) {
-                    MenuItem item = new MenuItem(cim);
-                    item.setOnAction(e -> {
-                        filmField.setText(cim);
-                        suggestionsMenu.hide();
-                    });
-                    suggestionsMenu.getItems().add(item);
-                }
-                if (!suggestionsMenu.isShowing()) {
-                    suggestionsMenu.show(filmField, javafx.geometry.Side.BOTTOM, 0, 0);
-                }
-            }
-        });
+        configureFilmAutocomplete(filmField, filmCimek);
 
         List<Termek> termekLista = vetitesekService.getAllTermekek();
         ComboBox<Termek> teremCombo = new ComboBox<>(FXCollections.observableArrayList(termekLista));
@@ -266,7 +245,7 @@ public class VetitesekController {
         }
 
         ComboBox<String> idoCombo = new ComboBox<>(FXCollections.observableArrayList(
-                "10:00", "13:00", "16:00", "19:00", "21:30"
+                "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"
         ));
         idoCombo.setPromptText("Válassz időpontot");
         if (kivalasztott.getKezdes_idopont() != null) {

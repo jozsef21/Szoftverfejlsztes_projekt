@@ -6,7 +6,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Filmek;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Jegyek;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Model.Vetitesek;
+import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.JegyekRepository;
 import szoftver_fejlesztes_mozi.szoftver_fejlesztes_mozi.backend.Repository.VetitesekRepository;
 
 import java.time.LocalDate;
@@ -23,6 +25,9 @@ class MusorServiceTest {
 
     @Mock
     private VetitesekRepository vetitesekRepository;
+
+    @Mock
+    private JegyekRepository jegyekRepository;
 
     @InjectMocks
     private MusorService musorService;
@@ -126,5 +131,26 @@ class MusorServiceTest {
             assertNotNull(elem.nev());
             assertNotNull(elem.datum());
         }
+    }
+
+    @Test
+    void testDeleteTicketsForExpiredScreenings() {
+        Vetitesek expiredScreening = new Vetitesek();
+        expiredScreening.setId(10);
+        expiredScreening.setKezdes_idopont(LocalDateTime.now().minusHours(2));
+
+        Vetitesek upcomingScreening = new Vetitesek();
+        upcomingScreening.setId(20);
+        upcomingScreening.setKezdes_idopont(LocalDateTime.now().plusHours(2));
+
+        Jegyek expiredTicket = Jegyek.builder().vetites(expiredScreening).build();
+        Jegyek upcomingTicket = Jegyek.builder().vetites(upcomingScreening).build();
+
+        when(vetitesekRepository.findAll()).thenReturn(Arrays.asList(expiredScreening, upcomingScreening));
+        when(jegyekRepository.findAll()).thenReturn(Arrays.asList(expiredTicket, upcomingTicket));
+
+        musorService.getVetitesekByDatum(LocalDate.now());
+
+        verify(jegyekRepository, times(1)).deleteAll(List.of(expiredTicket));
     }
 }

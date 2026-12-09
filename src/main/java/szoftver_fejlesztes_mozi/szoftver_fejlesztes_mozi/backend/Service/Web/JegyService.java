@@ -59,7 +59,6 @@ public class JegyService {
         Kedvezmenyek kedvGyerek = kedvezmenyekRepository.findById("Gyerek").orElse(null);
         Kedvezmenyek kedvNincs = kedvezmenyekRepository.findById("Nincs").orElse(null);
 
-        // ITT A JAVÍTÁS: az alapárat most már a teremtől kérjük le!
         int alapAr = vetites.getTerem_id().getAlapar();
         List<Jegyek> letrehozottJegyek = new ArrayList<>();
 

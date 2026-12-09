@@ -189,7 +189,6 @@ public class FilmekController {
                 return;
             }
 
-            // Ha megváltoztatta a címet, ellenőrizzük, hogy az új cím létezik-e már máshol
             if (!filmCim.equals(kivalasztott.getCim()) && filmekService.existsByCim(filmCim)) {
                 new Alert(Alert.AlertType.WARNING, "Ilyen című film már létezik!").showAndWait();
                 event.consume();
