@@ -791,3 +791,8 @@ button[type="submit"].login_submit {
     font-size: 1.2rem;
     color: var(--color-filler-light);
 }
+
+.no-movies {
+    color: var(--color-general);
+    font-size: 30px;
+}

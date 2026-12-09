@@ -22,7 +22,7 @@
             </form>
         </div>
         <div th:if="${#maps.isEmpty(musorLista)}" class="nincs-vetites">
-            <p>Ezen a napon nincsenek elérhető vetítések.</p>
+            <p class="no-movies">Ezen a napon nincsenek elérhető vetítések.</p>
         </div>
         <div th:unless="${#maps.isEmpty(musorLista)}">
             <div th:each="entry : ${musorLista}" class="filmblokk">
